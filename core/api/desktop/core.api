@@ -206,6 +206,7 @@ public abstract interface class cx/m42/superizer/Superizer {
 	public abstract fun getHostSections ()Ljava/util/List;
 	public abstract fun getLock ()Lcx/m42/superizer/lock/AppLockPort;
 	public fun getPush ()Lcx/m42/superizer/push/PushPort;
+	public fun getRecent ()Lkotlinx/coroutines/flow/StateFlow;
 	public abstract fun getRegistry ()Lcx/m42/superizer/registry/AppRegistry;
 	public abstract fun getRoute ()Lcx/m42/superizer/RoutePort;
 	public abstract fun getSecrets ()Lcx/m42/superizer/secrets/SecretsPort;
@@ -225,6 +226,7 @@ public final class cx/m42/superizer/Superizer$DefaultImpls {
 	public static fun getCodeScreens (Lcx/m42/superizer/Superizer;)Ljava/util/Map;
 	public static fun getContexts (Lcx/m42/superizer/Superizer;)Lcx/m42/superizer/ContextPort;
 	public static fun getPush (Lcx/m42/superizer/Superizer;)Lcx/m42/superizer/push/PushPort;
+	public static fun getRecent (Lcx/m42/superizer/Superizer;)Lkotlinx/coroutines/flow/StateFlow;
 }
 
 public final class cx/m42/superizer/SuperizerContract {

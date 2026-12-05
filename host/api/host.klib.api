@@ -428,6 +428,21 @@ final class cx.m42.superizer.host.storage/PrefsStorageService : cx.m42.superizer
     }
 }
 
+final class cx.m42.superizer.host.storage/RecentStore { // cx.m42.superizer.host.storage/RecentStore|null[0]
+    constructor <init>(kotlin/Int = ..., kotlinx.serialization.json/Json = ...) // cx.m42.superizer.host.storage/RecentStore.<init>|<init>(kotlin.Int;kotlinx.serialization.json.Json){}[0]
+
+    final val recent // cx.m42.superizer.host.storage/RecentStore.recent|{}recent[0]
+        final fun <get-recent>(): kotlinx.coroutines.flow/StateFlow<kotlin.collections/List<cx.m42.superizer.app/AppId>> // cx.m42.superizer.host.storage/RecentStore.recent.<get-recent>|<get-recent>(){}[0]
+
+    final fun forget(cx.m42.superizer.app/AppId) // cx.m42.superizer.host.storage/RecentStore.forget|forget(cx.m42.superizer.app.AppId){}[0]
+    final fun touch(cx.m42.superizer.app/AppId) // cx.m42.superizer.host.storage/RecentStore.touch|touch(cx.m42.superizer.app.AppId){}[0]
+
+    final object Companion { // cx.m42.superizer.host.storage/RecentStore.Companion|null[0]
+        final const val LIMIT // cx.m42.superizer.host.storage/RecentStore.Companion.LIMIT|{}LIMIT[0]
+            final fun <get-LIMIT>(): kotlin/Int // cx.m42.superizer.host.storage/RecentStore.Companion.LIMIT.<get-LIMIT>|<get-LIMIT>(){}[0]
+    }
+}
+
 final class cx.m42.superizer.host.storage/UnlockStore { // cx.m42.superizer.host.storage/UnlockStore|null[0]
     constructor <init>(kotlinx.coroutines.flow/MutableSharedFlow<cx.m42.superizer.event/SuperizerEvent>? = ..., kotlinx.serialization.json/Json = ...) // cx.m42.superizer.host.storage/UnlockStore.<init>|<init>(kotlinx.coroutines.flow.MutableSharedFlow<cx.m42.superizer.event.SuperizerEvent>?;kotlinx.serialization.json.Json){}[0]
 
@@ -667,6 +682,8 @@ final object cx.m42.superizer.host.storage/HostKeys { // cx.m42.superizer.host.s
         final fun <get-PUSH_DEVICE>(): kotlin/String // cx.m42.superizer.host.storage/HostKeys.PUSH_DEVICE.<get-PUSH_DEVICE>|<get-PUSH_DEVICE>(){}[0]
     final const val PUSH_USED // cx.m42.superizer.host.storage/HostKeys.PUSH_USED|{}PUSH_USED[0]
         final fun <get-PUSH_USED>(): kotlin/String // cx.m42.superizer.host.storage/HostKeys.PUSH_USED.<get-PUSH_USED>|<get-PUSH_USED>(){}[0]
+    final const val RECENT // cx.m42.superizer.host.storage/HostKeys.RECENT|{}RECENT[0]
+        final fun <get-RECENT>(): kotlin/String // cx.m42.superizer.host.storage/HostKeys.RECENT.<get-RECENT>|<get-RECENT>(){}[0]
     final const val SELF_TEST // cx.m42.superizer.host.storage/HostKeys.SELF_TEST|{}SELF_TEST[0]
         final fun <get-SELF_TEST>(): kotlin/String // cx.m42.superizer.host.storage/HostKeys.SELF_TEST.<get-SELF_TEST>|<get-SELF_TEST>(){}[0]
     final const val SESSION // cx.m42.superizer.host.storage/HostKeys.SESSION|{}SESSION[0]
@@ -741,6 +758,7 @@ final val cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_HostKeys$s
 final val cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_PrefsSnapshotStore$stableprop // cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_PrefsSnapshotStore$stableprop|#static{}cx_m42_superizer_host_storage_PrefsSnapshotStore$stableprop[0]
 final val cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_PrefsStorage$stableprop // cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_PrefsStorage$stableprop|#static{}cx_m42_superizer_host_storage_PrefsStorage$stableprop[0]
 final val cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_PrefsStorageService$stableprop // cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_PrefsStorageService$stableprop|#static{}cx_m42_superizer_host_storage_PrefsStorageService$stableprop[0]
+final val cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_RecentStore$stableprop // cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_RecentStore$stableprop|#static{}cx_m42_superizer_host_storage_RecentStore$stableprop[0]
 final val cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_SafePrefs$stableprop // cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_SafePrefs$stableprop|#static{}cx_m42_superizer_host_storage_SafePrefs$stableprop[0]
 final val cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_UnlockStore$stableprop // cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_UnlockStore$stableprop|#static{}cx_m42_superizer_host_storage_UnlockStore$stableprop[0]
 final val cx.m42.superizer.host/cx_m42_superizer_host_AnonymousAuth$stableprop // cx.m42.superizer.host/cx_m42_superizer_host_AnonymousAuth$stableprop|#static{}cx_m42_superizer_host_AnonymousAuth$stableprop[0]
@@ -801,6 +819,7 @@ final fun cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_HostKeys$s
 final fun cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_PrefsSnapshotStore$stableprop_getter(): kotlin/Int // cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_PrefsSnapshotStore$stableprop_getter|cx_m42_superizer_host_storage_PrefsSnapshotStore$stableprop_getter(){}[0]
 final fun cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_PrefsStorage$stableprop_getter(): kotlin/Int // cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_PrefsStorage$stableprop_getter|cx_m42_superizer_host_storage_PrefsStorage$stableprop_getter(){}[0]
 final fun cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_PrefsStorageService$stableprop_getter(): kotlin/Int // cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_PrefsStorageService$stableprop_getter|cx_m42_superizer_host_storage_PrefsStorageService$stableprop_getter(){}[0]
+final fun cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_RecentStore$stableprop_getter(): kotlin/Int // cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_RecentStore$stableprop_getter|cx_m42_superizer_host_storage_RecentStore$stableprop_getter(){}[0]
 final fun cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_SafePrefs$stableprop_getter(): kotlin/Int // cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_SafePrefs$stableprop_getter|cx_m42_superizer_host_storage_SafePrefs$stableprop_getter(){}[0]
 final fun cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_UnlockStore$stableprop_getter(): kotlin/Int // cx.m42.superizer.host.storage/cx_m42_superizer_host_storage_UnlockStore$stableprop_getter|cx_m42_superizer_host_storage_UnlockStore$stableprop_getter(){}[0]
 final fun cx.m42.superizer.host/cx_m42_superizer_host_AnonymousAuth$stableprop_getter(): kotlin/Int // cx.m42.superizer.host/cx_m42_superizer_host_AnonymousAuth$stableprop_getter|cx_m42_superizer_host_AnonymousAuth$stableprop_getter(){}[0]

@@ -48,6 +48,12 @@ public interface Superizer {
      */
     public val home: StateFlow<List<AppId>>
 
+    /**
+     * The public apps opened last, newest first — the "Recent" row at the top of Home. Hidden,
+     * secret and protected apps never get in: the row is on screen before any lock is asked.
+     */
+    public val recent: StateFlow<List<AppId>> get() = NoRecent
+
     /** Puts a visible app on Home. A locked hidden app or an unknown id is ignored, not revealed. */
     public suspend fun addToHome(id: AppId)
 
@@ -180,6 +186,9 @@ private val NoAccent: StateFlow<String?> = kotlinx.coroutines.flow.MutableStateF
 public enum class ThemeMode { System, Light, Dark }
 
 private val FollowSystem: StateFlow<ThemeMode> = kotlinx.coroutines.flow.MutableStateFlow(ThemeMode.System)
+
+/** What [Superizer.recent] is for a host that keeps no record. */
+private val NoRecent: StateFlow<List<AppId>> = kotlinx.coroutines.flow.MutableStateFlow(emptyList())
 
 /**
  * The four doors into the same room (06): a QR payload, a promo code, a deep link, and applying

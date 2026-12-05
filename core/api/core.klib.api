@@ -877,6 +877,8 @@ abstract interface cx.m42.superizer/Superizer { // cx.m42.superizer/Superizer|nu
         open fun <get-contexts>(): cx.m42.superizer/ContextPort // cx.m42.superizer/Superizer.contexts.<get-contexts>|<get-contexts>(){}[0]
     open val push // cx.m42.superizer/Superizer.push|{}push[0]
         open fun <get-push>(): cx.m42.superizer.push/PushPort // cx.m42.superizer/Superizer.push.<get-push>|<get-push>(){}[0]
+    open val recent // cx.m42.superizer/Superizer.recent|{}recent[0]
+        open fun <get-recent>(): kotlinx.coroutines.flow/StateFlow<kotlin.collections/List<cx.m42.superizer.app/AppId>> // cx.m42.superizer/Superizer.recent.<get-recent>|<get-recent>(){}[0]
 
     abstract suspend fun addToHome(cx.m42.superizer.app/AppId) // cx.m42.superizer/Superizer.addToHome|addToHome(cx.m42.superizer.app.AppId){}[0]
     abstract suspend fun removeFromHome(cx.m42.superizer.app/AppId) // cx.m42.superizer/Superizer.removeFromHome|removeFromHome(cx.m42.superizer.app.AppId){}[0]

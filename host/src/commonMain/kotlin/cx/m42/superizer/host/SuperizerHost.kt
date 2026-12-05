@@ -67,6 +67,7 @@ import cx.m42.superizer.host.push.TopicStore
 import cx.m42.superizer.host.storage.HomeStore
 import cx.m42.superizer.host.storage.PrefsSnapshotStore
 import cx.m42.superizer.host.storage.PrefsStorageService
+import cx.m42.superizer.host.storage.RecentStore
 import cx.m42.superizer.host.storage.UnlockStore
 import cx.m42.superizer.lock.AppLockPort
 import cx.m42.superizer.lock.AuthAvailability
@@ -515,6 +516,19 @@ internal class SuperizerHost(
     private val homeStore = HomeStore(builder.home, _events, json)
     override val home: StateFlow<List<AppId>> = homeStore.home
 
+    private val recentStore = RecentStore(json = json)
+    override val recent: StateFlow<List<AppId>> = recentStore.recent
+
+    /**
+     * Whether an opened app may go in the "Recent" row: only an app anyone may see in the catalog
+     * and nobody has put behind the lock. The row is on Home, before any lock is asked.
+     */
+    private fun public(id: AppId): Boolean {
+        val app = registry.get(id) ?: return false
+        return !app.metadata.hidden && !registry.isSecret(id) && !app.manifest.protection.sensitive &&
+            id !in lock.state.value.guarded
+    }
+
     override suspend fun addToHome(id: AppId) {
         val app = registry.get(id)
         if (app == null) {
@@ -762,11 +776,11 @@ internal class SuperizerHost(
         override suspend fun enable() = pushGate.enable()
     }
 
-    private val recent = MutableStateFlow<List<SuperizerEvent>>(emptyList())
+    private val eventLog = MutableStateFlow<List<SuperizerEvent>>(emptyList())
 
     override val diagnostics: DiagnosticsPort = object : DiagnosticsPort {
         override val log: StateFlow<List<String>> = logBuffer.lines
-        override val recentEvents: StateFlow<List<SuperizerEvent>> = recent.asStateFlow()
+        override val recentEvents: StateFlow<List<SuperizerEvent>> = eventLog.asStateFlow()
 
         /**
          * D35. Four stores, because an app that has been "reset" but still shows yesterday's
@@ -816,14 +830,19 @@ internal class SuperizerHost(
                 // Opened, by whatever door — a tile, the catalog, a link, a hidden app's first
                 // visit: the person has started using it (push-opt-in, D419).
                 when (event) {
-                    is SuperizerEvent.Launched -> pushGate.startUsing(listOf(event.appId))
+                    is SuperizerEvent.Launched -> {
+                        pushGate.startUsing(listOf(event.appId))
+                        if (public(event.appId)) recentStore.touch(event.appId)
+                    }
+                    // Its data is gone: so is the trace that it was ever opened.
+                    is SuperizerEvent.Reset -> recentStore.forget(event.appId)
                     is SuperizerEvent.Restored -> pushGate.startUsing(listOf(event.appId))
                     else -> Unit
                 }
                 // The Service Menu opens by a code in a release build, and that code is not the
                 // secret app's (idea/09): what a secret app did stays out of its list there.
                 if (!declared.debug && registry.isSecret(event.appId)) return@collect
-                recent.value = (recent.value + event).takeLast(RECENT_EVENTS)
+                eventLog.value = (eventLog.value + event).takeLast(RECENT_EVENTS)
             }
         }
         scope.launch { handler.enableAll() }

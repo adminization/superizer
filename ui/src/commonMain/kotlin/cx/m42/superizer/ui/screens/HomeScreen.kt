@@ -54,6 +54,10 @@ import cx.m42.superizer.ui.i18n.hostStrings
  *
  * Hidden apps that are not unlocked never reach [apps] (D8): a tile that says "you cannot have
  * this" is an advertisement.
+ *
+ * [recent] — the public apps opened last, newest first — is a row of small tiles above the groups,
+ * whether or not those apps are on Home: it is the way back to what was just used. A tap opens,
+ * nothing else; it is not a choice the person made, so there is nothing to take away.
  */
 @Composable
 public fun HomeScreen(
@@ -63,9 +67,10 @@ public fun HomeScreen(
     onRemove: (AppId) -> Unit,
     onAdd: () -> Unit,
     modifier: Modifier = Modifier,
+    recent: List<SuperizerApp<*>> = emptyList(),
 ) {
     val tokens = AppTheme
-    if (apps.isEmpty()) {
+    if (apps.isEmpty() && recent.isEmpty()) {
         Column(
             modifier = modifier.fillMaxSize().background(tokens.pageBackground).padding(32.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -100,6 +105,24 @@ public fun HomeScreen(
             .verticalScroll(rememberScrollState())
             .padding(vertical = 16.dp),
     ) {
+        if (recent.isNotEmpty()) {
+            Text(
+                text = hostStrings.recent,
+                style = tokens.header,
+                color = tokens.foreground,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).testTag("home:recent"),
+            ) {
+                recent.forEach { app ->
+                    RecentTile(app = app, langTag = langTag, onOpen = onOpen, modifier = Modifier.weight(1f))
+                }
+                // Short rows keep their tiles the same size as a full one.
+                repeat(RECENT_SLOTS - recent.size) { Spacer(Modifier.weight(1f)) }
+            }
+            Spacer(Modifier.height(12.dp))
+        }
         groups.forEach { (category, inGroup) ->
             Text(
                 text = category ?: hostStrings.ungrouped,
@@ -179,6 +202,49 @@ private fun AppTile(
             style = tokens.label,
             color = tokens.foreground,
             maxLines = 2,
+            textAlign = TextAlign.Center,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+/** As many small tiles as fit one row on a phone; the shell hands no more than this. */
+private const val RECENT_SLOTS = 4
+
+/** A quarter-width tile: the icon and one line of the title, and a tap that opens. */
+@Composable
+private fun RecentTile(
+    app: SuperizerApp<*>,
+    langTag: String,
+    onOpen: (AppId) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val tokens = AppTheme
+    val title = app.metadata.title.resolve(langTag)
+    Column(
+        modifier = modifier
+            .padding(4.dp)
+            .clip(RoundedCornerShape(tokens.radius))
+            .background(tokens.background)
+            .border(1.dp, tokens.border, RoundedCornerShape(tokens.radius))
+            .clickable(role = Role.Button, onClick = { onOpen(app.id) })
+            .testTag("home:recent-${app.id.value}")
+            .padding(horizontal = 4.dp, vertical = 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        AppIconGlyph(
+            icon = app.metadata.icon,
+            tint = tokens.foreground,
+            size = 28.dp,
+            fallbackLetter = title.firstOrNull() ?: '?',
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = title,
+            style = tokens.footnote,
+            color = tokens.foreground,
+            maxLines = 1,
             textAlign = TextAlign.Center,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.fillMaxWidth(),

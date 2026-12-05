@@ -85,7 +85,9 @@ import cx.m42.superizer.ui.screens.HostErrorScreen
 import cx.m42.superizer.ui.screens.ServiceMenuScreen
 import cx.m42.superizer.ui.screens.SettingsScreen
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
@@ -121,6 +123,9 @@ private enum class NavDirection { Forward, Back }
  * layout is a later decision — this only fixes the maximum.
  */
 private val MaxContentWidth = 480.dp
+
+/** How many of the apps opened last the "Recent" row on Home shows: one row of small tiles. */
+private const val RECENT_ON_HOME = 4
 
 /**
  * The Super App itself: one source of truth for where the user is, the drawer that is the same
@@ -162,6 +167,13 @@ public fun SuperizerShell(
     val langTag by superizer.settings.langTag.collectAsState()
     val unlocked by superizer.unlocked.collectAsState()
     val home by superizer.home.collectAsState()
+    val recent by superizer.recent.collectAsState()
+    // Only which apps are behind the lock, for the "Recent" row — not the lock's opening and closing.
+    // Recomposing the whole shell on each of those let the frame between an idle close and the shell
+    // going Home draw the curtain over the closed app, and the curtain asks: the lock opened again.
+    val lockFlow = superizer.lock.state
+    val guarded by remember(lockFlow) { lockFlow.map { it.guarded }.distinctUntilChanged() }
+        .collectAsState(lockFlow.value.guarded)
     val registered by superizer.registry.apps.collectAsState()
     val contextPort = superizer.contexts
     val contexts by contextPort.contexts.collectAsState()
@@ -261,6 +273,12 @@ public fun SuperizerShell(
     // trusted: the store keeps ids across builds and across a lock, and the shell is where a stale
     // id is skipped rather than drawn.
     val onHome = home.mapNotNull { id -> visible.firstOrNull { it.id == id } }
+    // The public apps opened last. The host records only those; filtered again here because an app
+    // can go behind the lock, or out of the build, after it was recorded.
+    val recentApps = recent
+        .filter { it !in guarded }
+        .mapNotNull { id -> visible.firstOrNull { it.id == id && !it.metadata.hidden } }
+        .take(RECENT_ON_HOME)
 
     val themeMode by superizer.settings.theme.collectAsState()
     val accentId by superizer.settings.accent.collectAsState()
@@ -457,6 +475,7 @@ public fun SuperizerShell(
                                         val ownHome = chrome?.home
                                         if (ownHome != null) shellScope.ownHome() else HomeScreen(
                                             apps = onHome,
+                                            recent = recentApps,
                                             langTag = langTag,
                                             onOpen = { id -> scope.launch { open(id) } },
                                             onRemove = { id -> scope.launch { superizer.removeFromHome(id) } },

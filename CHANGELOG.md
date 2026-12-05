@@ -3,6 +3,19 @@
 Versions are the library's; `contractVersion` is separate and moves only when the app contract
 changes incompatibly. A release that bumps one does not automatically bump the other.
 
+## 0.12.0
+
+- Home opens with a "Recent" row («Недавние»): the last four public apps the person opened, newest
+  first, as small tiles above the groups — whether or not they are on Home. A tap opens; there is
+  no long press, because nothing there was a choice to take back.
+- Public means listed to anyone and not behind the lock: hidden, secret and protected apps
+  (`AppProtection.sensitive`, or switched on in Settings) never get in, and one put behind the lock
+  later drops out of the row. Resetting an app forgets it.
+- `Superizer.recent` (newest first, a default of none for other implementations); the host keeps
+  the last eight under `host.recent`, not in the backup. `HomeScreen(recent = …)`: source-compatible, but the JVM signature changed, so
+  a host calling `HomeScreen` directly recompiles.
+- The contract is unchanged: apps see none of it.
+
 ## 0.11.0
 
 An adaptive shell and the page kit to fill it: phone, tablet and desktop from one menu. No contract

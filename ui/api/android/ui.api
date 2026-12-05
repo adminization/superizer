@@ -127,6 +127,7 @@ public abstract interface class cx/m42/superizer/ui/i18n/HostStrings {
 	public abstract fun getNotificationsTurnOn ()Ljava/lang/String;
 	public abstract fun getOnHome ()Ljava/lang/String;
 	public abstract fun getOpenMenu ()Ljava/lang/String;
+	public abstract fun getRecent ()Ljava/lang/String;
 	public abstract fun getRemoveFromHome ()Ljava/lang/String;
 	public abstract fun getServiceApps ()Ljava/lang/String;
 	public abstract fun getServiceDisable ()Ljava/lang/String;
@@ -218,7 +219,7 @@ public final class cx/m42/superizer/ui/screens/CatalogScreenKt {
 }
 
 public final class cx/m42/superizer/ui/screens/HomeScreenKt {
-	public static final fun HomeScreen (Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun HomeScreen (Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/util/List;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class cx/m42/superizer/ui/screens/HostErrorScreenKt {

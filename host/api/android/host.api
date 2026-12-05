@@ -631,6 +631,7 @@ public final class cx/m42/superizer/host/storage/HostKeys {
 	public static final field LOCK Ljava/lang/String;
 	public static final field PUSH_DEVICE Ljava/lang/String;
 	public static final field PUSH_USED Ljava/lang/String;
+	public static final field RECENT Ljava/lang/String;
 	public static final field SELF_TEST Ljava/lang/String;
 	public static final field SESSION Ljava/lang/String;
 	public static final field THEME Ljava/lang/String;
@@ -676,6 +677,21 @@ public final class cx/m42/superizer/host/storage/PrefsStorageService$Companion {
 
 public final class cx/m42/superizer/host/storage/PrefsStorage_androidKt {
 	public static final fun initPrefs (Landroid/content/Context;)V
+}
+
+public final class cx/m42/superizer/host/storage/RecentStore {
+	public static final field $stable I
+	public static final field Companion Lcx/m42/superizer/host/storage/RecentStore$Companion;
+	public static final field LIMIT I
+	public fun <init> ()V
+	public fun <init> (ILkotlinx/serialization/json/Json;)V
+	public synthetic fun <init> (ILkotlinx/serialization/json/Json;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun forget-GGaiHfc (Ljava/lang/String;)V
+	public final fun getRecent ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun touch-GGaiHfc (Ljava/lang/String;)V
+}
+
+public final class cx/m42/superizer/host/storage/RecentStore$Companion {
 }
 
 public final class cx/m42/superizer/host/storage/SafePrefs {

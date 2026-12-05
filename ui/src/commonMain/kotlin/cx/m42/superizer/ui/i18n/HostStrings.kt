@@ -39,6 +39,9 @@ public interface HostStrings {
     // ------------------------------------------------------------------ home (D48)
     public val noApps: String
     public val ungrouped: String
+
+    /** The row of apps opened last, at the top of Home. */
+    public val recent: String
     public val homeEmpty: String
     /** The tile that leads to the catalog. */
     public val addApp: String
@@ -171,6 +174,7 @@ internal object HostStringsEn : HostStrings {
 
     override val noApps = "No apps installed"
     override val ungrouped = "Other"
+    override val recent = "Recent"
     override val homeEmpty = "Nothing on Home yet. Add an app from the list."
     override val addApp = "Add"
     override val removeFromHome = "Remove from Home"
@@ -270,6 +274,7 @@ internal object HostStringsRu : HostStrings {
 
     override val noApps = "Нет приложений"
     override val ungrouped = "Прочее"
+    override val recent = "Недавние"
     override val homeEmpty = "На главной пока пусто. Добавьте приложение из списка."
     override val addApp = "Добавить"
     override val removeFromHome = "Убрать с главной"

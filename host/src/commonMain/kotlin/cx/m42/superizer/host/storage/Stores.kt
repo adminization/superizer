@@ -56,6 +56,9 @@ public object HostKeys {
     public const val ACCENT: String = "host.accent"
     public const val UNLOCKED: String = "host.unlocked"
     public const val HOME: String = "host.home"
+
+    /** The public apps opened last, newest first (the "Recent" row on Home). Not backed up. */
+    public const val RECENT: String = "host.recent"
     public const val SESSION: String = "host.session"
     public const val TOPICS: String = "host.push.topics"
 
@@ -167,6 +170,54 @@ public class HomeStore(
             HostKeys.HOME,
             json.encodeToString(ListSerializer(String.serializer()), _home.value.map { it.value }),
         )
+    }
+}
+
+/**
+ * The public apps opened last, newest first: the "Recent" row on Home.
+ *
+ * Only what may be seen over a shoulder goes in — the host filters out hidden, secret and
+ * protected apps before [touch] — and an app opened again moves to the front rather than
+ * appearing twice. Kept to [limit] ids; the shell draws fewer.
+ */
+public class RecentStore(
+    private val limit: Int = LIMIT,
+    private val json: Json = Json,
+) {
+    private val _recent = MutableStateFlow(load())
+    public val recent: StateFlow<List<AppId>> get() = _recent.asStateFlow()
+
+    public fun touch(id: AppId) {
+        if (_recent.value.firstOrNull() == id) return
+        _recent.value = (listOf(id) + (_recent.value - id)).take(limit)
+        persist()
+    }
+
+    public fun forget(id: AppId) {
+        if (id !in _recent.value) return
+        _recent.value = _recent.value - id
+        persist()
+    }
+
+    private fun load(): List<AppId> {
+        val raw = SafePrefs.get(HostKeys.RECENT) ?: return emptyList()
+        return runCatching {
+            json.decodeFromString(ListSerializer(String.serializer()), raw)
+                .mapNotNull { AppId.parseOrNull(it) }
+                .distinct()
+                .take(limit)
+        }.getOrDefault(emptyList())
+    }
+
+    private fun persist() {
+        SafePrefs.put(
+            HostKeys.RECENT,
+            json.encodeToString(ListSerializer(String.serializer()), _recent.value.map { it.value }),
+        )
+    }
+
+    public companion object {
+        public const val LIMIT: Int = 8
     }
 }
 
