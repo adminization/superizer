@@ -60,6 +60,9 @@ public object HostKeys {
     /** The public apps opened last, newest first (the "Recent" row on Home). Not backed up. */
     public const val RECENT: String = "host.recent"
     public const val SESSION: String = "host.session"
+
+    /** The ways back: for each app another opened, the opener's config and state then. Not backed up. */
+    public const val OPENERS: String = "host.openers"
     public const val TOPICS: String = "host.push.topics"
 
     /** Push apps the person has started using (push-opt-in, D418). Rebuilt on restore, never carried. */
@@ -240,5 +243,45 @@ public class PrefsSnapshotStore(private val json: Json = Json) : SnapshotStore {
 
     override suspend fun clear() {
         SafePrefs.remove(HostKeys.SESSION)
+    }
+}
+
+/**
+ * The ways back (`Superizer.returnFrom`): for each app opened by another through
+ * `navigation.openApp`, what reopening the opener needs. Kept in prefs, so a restored app still
+ * finds its way back after a process death. Entries are taken once.
+ */
+public class OpenerStore(private val json: Json = Json) {
+    private val serializer = kotlinx.serialization.builtins.MapSerializer(String.serializer(), SessionSnapshot.serializer())
+    private var entries: Map<String, SessionSnapshot> = load()
+
+    public fun put(opened: AppId, opener: SessionSnapshot) {
+        entries = entries + (opened.value to opener)
+        persist()
+    }
+
+    public fun peek(opened: AppId): SessionSnapshot? = entries[opened.value]
+
+    public fun take(opened: AppId): SessionSnapshot? {
+        val entry = entries[opened.value] ?: return null
+        entries = entries - opened.value
+        persist()
+        return entry
+    }
+
+    public fun clear() {
+        if (entries.isEmpty()) return
+        entries = emptyMap()
+        persist()
+    }
+
+    private fun load(): Map<String, SessionSnapshot> {
+        val raw = SafePrefs.get(HostKeys.OPENERS) ?: return emptyMap()
+        return runCatching { json.decodeFromString(serializer, raw) }.getOrDefault(emptyMap())
+    }
+
+    private fun persist() {
+        if (entries.isEmpty()) SafePrefs.remove(HostKeys.OPENERS)
+        else runCatching { SafePrefs.put(HostKeys.OPENERS, json.encodeToString(serializer, entries)) }
     }
 }

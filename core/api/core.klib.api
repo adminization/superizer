@@ -879,10 +879,15 @@ abstract interface cx.m42.superizer/Superizer { // cx.m42.superizer/Superizer|nu
         open fun <get-push>(): cx.m42.superizer.push/PushPort // cx.m42.superizer/Superizer.push.<get-push>|<get-push>(){}[0]
     open val recent // cx.m42.superizer/Superizer.recent|{}recent[0]
         open fun <get-recent>(): kotlinx.coroutines.flow/StateFlow<kotlin.collections/List<cx.m42.superizer.app/AppId>> // cx.m42.superizer/Superizer.recent.<get-recent>|<get-recent>(){}[0]
+    open val startApp // cx.m42.superizer/Superizer.startApp|{}startApp[0]
+        open fun <get-startApp>(): cx.m42.superizer.app/AppId? // cx.m42.superizer/Superizer.startApp.<get-startApp>|<get-startApp>(){}[0]
 
     abstract suspend fun addToHome(cx.m42.superizer.app/AppId) // cx.m42.superizer/Superizer.addToHome|addToHome(cx.m42.superizer.app.AppId){}[0]
     abstract suspend fun removeFromHome(cx.m42.superizer.app/AppId) // cx.m42.superizer/Superizer.removeFromHome|removeFromHome(cx.m42.superizer.app.AppId){}[0]
     open fun activity() // cx.m42.superizer/Superizer.activity|activity(){}[0]
+    open fun forgetOpeners() // cx.m42.superizer/Superizer.forgetOpeners|forgetOpeners(){}[0]
+    open fun openerOf(cx.m42.superizer.app/AppId): cx.m42.superizer.app/AppId? // cx.m42.superizer/Superizer.openerOf|openerOf(cx.m42.superizer.app.AppId){}[0]
+    open suspend fun returnFrom(cx.m42.superizer.app/AppId): kotlin/Result<cx.m42.superizer.registry/AppSession>? // cx.m42.superizer/Superizer.returnFrom|returnFrom(cx.m42.superizer.app.AppId){}[0]
 
     final object Companion // cx.m42.superizer/Superizer.Companion|null[0]
 }
@@ -2974,6 +2979,7 @@ final class cx.m42.superizer.registry/AppHandler { // cx.m42.superizer.registry/
     final fun isEnabled(cx.m42.superizer.app/AppId): kotlin/Boolean // cx.m42.superizer.registry/AppHandler.isEnabled|isEnabled(cx.m42.superizer.app.AppId){}[0]
     final fun observeLifecycle() // cx.m42.superizer.registry/AppHandler.observeLifecycle|observeLifecycle(){}[0]
     final suspend fun close(kotlin/Boolean = ...): kotlin/Boolean // cx.m42.superizer.registry/AppHandler.close|close(kotlin.Boolean){}[0]
+    final suspend fun closeForReturn(kotlin/Boolean = ...): cx.m42.superizer.registry/ReturnClose? // cx.m42.superizer.registry/AppHandler.closeForReturn|closeForReturn(kotlin.Boolean){}[0]
     final suspend fun disable(cx.m42.superizer.app/AppId): kotlin/Boolean // cx.m42.superizer.registry/AppHandler.disable|disable(cx.m42.superizer.app.AppId){}[0]
     final suspend fun enable(cx.m42.superizer.app/AppId): kotlin/Boolean // cx.m42.superizer.registry/AppHandler.enable|enable(cx.m42.superizer.app.AppId){}[0]
     final suspend fun enableAll() // cx.m42.superizer.registry/AppHandler.enableAll|enableAll(){}[0]
@@ -3010,6 +3016,19 @@ final class cx.m42.superizer.registry/AppSession { // cx.m42.superizer.registry/
         final fun <get-runtime>(): cx.m42.superizer.runtime/InstanceRuntime // cx.m42.superizer.registry/AppSession.runtime.<get-runtime>|<get-runtime>(){}[0]
     final val state // cx.m42.superizer.registry/AppSession.state|{}state[0]
         final fun <get-state>(): kotlinx.coroutines.flow/StateFlow<cx.m42.superizer.registry/AppState> // cx.m42.superizer.registry/AppSession.state.<get-state>|<get-state>(){}[0]
+}
+
+final class cx.m42.superizer.registry/ReturnClose { // cx.m42.superizer.registry/ReturnClose|null[0]
+    constructor <init>(cx.m42.superizer.registry/SessionSnapshot?) // cx.m42.superizer.registry/ReturnClose.<init>|<init>(cx.m42.superizer.registry.SessionSnapshot?){}[0]
+
+    final val snapshot // cx.m42.superizer.registry/ReturnClose.snapshot|{}snapshot[0]
+        final fun <get-snapshot>(): cx.m42.superizer.registry/SessionSnapshot? // cx.m42.superizer.registry/ReturnClose.snapshot.<get-snapshot>|<get-snapshot>(){}[0]
+
+    final fun component1(): cx.m42.superizer.registry/SessionSnapshot? // cx.m42.superizer.registry/ReturnClose.component1|component1(){}[0]
+    final fun copy(cx.m42.superizer.registry/SessionSnapshot? = ...): cx.m42.superizer.registry/ReturnClose // cx.m42.superizer.registry/ReturnClose.copy|copy(cx.m42.superizer.registry.SessionSnapshot?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // cx.m42.superizer.registry/ReturnClose.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // cx.m42.superizer.registry/ReturnClose.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // cx.m42.superizer.registry/ReturnClose.toString|toString(){}[0]
 }
 
 final class cx.m42.superizer.registry/SessionSnapshot { // cx.m42.superizer.registry/SessionSnapshot|null[0]
@@ -3904,6 +3923,7 @@ final val cx.m42.superizer.registry/cx_m42_superizer_registry_AppRegistry$stable
 final val cx.m42.superizer.registry/cx_m42_superizer_registry_AppSession$stableprop // cx.m42.superizer.registry/cx_m42_superizer_registry_AppSession$stableprop|#static{}cx_m42_superizer_registry_AppSession$stableprop[0]
 final val cx.m42.superizer.registry/cx_m42_superizer_registry_RegistrationOutcome_Accepted$stableprop // cx.m42.superizer.registry/cx_m42_superizer_registry_RegistrationOutcome_Accepted$stableprop|#static{}cx_m42_superizer_registry_RegistrationOutcome_Accepted$stableprop[0]
 final val cx.m42.superizer.registry/cx_m42_superizer_registry_RegistrationOutcome_Rejected$stableprop // cx.m42.superizer.registry/cx_m42_superizer_registry_RegistrationOutcome_Rejected$stableprop|#static{}cx_m42_superizer_registry_RegistrationOutcome_Rejected$stableprop[0]
+final val cx.m42.superizer.registry/cx_m42_superizer_registry_ReturnClose$stableprop // cx.m42.superizer.registry/cx_m42_superizer_registry_ReturnClose$stableprop|#static{}cx_m42_superizer_registry_ReturnClose$stableprop[0]
 final val cx.m42.superizer.registry/cx_m42_superizer_registry_SessionSnapshot$stableprop // cx.m42.superizer.registry/cx_m42_superizer_registry_SessionSnapshot$stableprop|#static{}cx_m42_superizer_registry_SessionSnapshot$stableprop[0]
 final val cx.m42.superizer.registry/cx_m42_superizer_registry_SessionSnapshot_$serializer$stableprop // cx.m42.superizer.registry/cx_m42_superizer_registry_SessionSnapshot_$serializer$stableprop|#static{}cx_m42_superizer_registry_SessionSnapshot_$serializer$stableprop[0]
 final val cx.m42.superizer.runtime/LenientJson // cx.m42.superizer.runtime/LenientJson|{}LenientJson[0]
@@ -4104,6 +4124,7 @@ final fun cx.m42.superizer.registry/cx_m42_superizer_registry_AppRegistry$stable
 final fun cx.m42.superizer.registry/cx_m42_superizer_registry_AppSession$stableprop_getter(): kotlin/Int // cx.m42.superizer.registry/cx_m42_superizer_registry_AppSession$stableprop_getter|cx_m42_superizer_registry_AppSession$stableprop_getter(){}[0]
 final fun cx.m42.superizer.registry/cx_m42_superizer_registry_RegistrationOutcome_Accepted$stableprop_getter(): kotlin/Int // cx.m42.superizer.registry/cx_m42_superizer_registry_RegistrationOutcome_Accepted$stableprop_getter|cx_m42_superizer_registry_RegistrationOutcome_Accepted$stableprop_getter(){}[0]
 final fun cx.m42.superizer.registry/cx_m42_superizer_registry_RegistrationOutcome_Rejected$stableprop_getter(): kotlin/Int // cx.m42.superizer.registry/cx_m42_superizer_registry_RegistrationOutcome_Rejected$stableprop_getter|cx_m42_superizer_registry_RegistrationOutcome_Rejected$stableprop_getter(){}[0]
+final fun cx.m42.superizer.registry/cx_m42_superizer_registry_ReturnClose$stableprop_getter(): kotlin/Int // cx.m42.superizer.registry/cx_m42_superizer_registry_ReturnClose$stableprop_getter|cx_m42_superizer_registry_ReturnClose$stableprop_getter(){}[0]
 final fun cx.m42.superizer.registry/cx_m42_superizer_registry_SessionSnapshot$stableprop_getter(): kotlin/Int // cx.m42.superizer.registry/cx_m42_superizer_registry_SessionSnapshot$stableprop_getter|cx_m42_superizer_registry_SessionSnapshot$stableprop_getter(){}[0]
 final fun cx.m42.superizer.registry/cx_m42_superizer_registry_SessionSnapshot_$serializer$stableprop_getter(): kotlin/Int // cx.m42.superizer.registry/cx_m42_superizer_registry_SessionSnapshot_$serializer$stableprop_getter|cx_m42_superizer_registry_SessionSnapshot_$serializer$stableprop_getter(){}[0]
 final fun cx.m42.superizer.runtime/cx_m42_superizer_runtime_AppResult$stableprop_getter(): kotlin/Int // cx.m42.superizer.runtime/cx_m42_superizer_runtime_AppResult$stableprop_getter|cx_m42_superizer_runtime_AppResult$stableprop_getter(){}[0]
