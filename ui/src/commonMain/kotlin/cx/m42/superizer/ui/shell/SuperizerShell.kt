@@ -277,7 +277,7 @@ public fun SuperizerShell(
                 is cx.m42.superizer.ShellCommand.OpenApp -> go(
                     ShellDestination.App(
                         command.id,
-                        from = superizer.openerOf(command.id)
+                        from = if (command.id == superizer.startApp) null else superizer.openerOf(command.id)
                             ?: (destination as? ShellDestination.App)?.id?.takeIf { it != command.id },
                     ),
                 )

@@ -1005,7 +1005,12 @@ internal class SuperizerHost(
             return handler.launch(id, config)
                 .map {
                     val opener = closed.snapshot
-                    if (opener != null && opener.appId != id) openerStore.put(id, opener) else openerStore.take(id)
+                    when {
+                        // The start app is the root: nothing stands under it, whoever sent the person there.
+                        id == this@SuperizerHost.startApp -> openerStore.clear()
+                        opener != null && opener.appId != id -> openerStore.put(id, opener)
+                        else -> openerStore.take(id)
+                    }
                     _commands.tryEmit(ShellCommand.OpenApp(id))
                     AppResult()
                 }

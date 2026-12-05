@@ -129,6 +129,7 @@ class ReturnToOpenerTest {
                 Column(Modifier.fillMaxSize()) {
                     Text("editing:${config.json["pub"]?.jsonPrimitive?.content}", Modifier.testTag("editor:what"))
                     Box(Modifier.size(40.dp).testTag("editor:done").clickable { runtime.scope.launch { runtime.navigation.close() } })
+                    Box(Modifier.size(40.dp).testTag("editor:to-main").clickable { runtime.scope.launch { runtime.navigation.openApp(AppId("main")) } })
                 }
             }
         }
@@ -222,6 +223,19 @@ class ReturnToOpenerTest {
         onNodeWithTag("editor:done").performClick()
         waitFor("main:place")
         assertEquals("at:pub-7", text("main:place"))
+    }
+
+    @Test
+    fun theStartAppIsTheRootWhoeverSendsThePersonThere() = runComposeUiTest {
+        val superizer = host()
+        setContent { SuperizerShell(superizer) }
+        waitFor("main:edit")
+        onNodeWithTag("main:edit").performClick()
+        waitFor("editor:to-main")
+        onNodeWithTag("editor:to-main").performClick()
+        waitFor("main:place")
+        assertEquals(null, superizer.openerOf(AppId("main")), "nothing is under the start app")
+        assertEquals(null, superizer.openerOf(AppId("editor")))
     }
 
     @Test
