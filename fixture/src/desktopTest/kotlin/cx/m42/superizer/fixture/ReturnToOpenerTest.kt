@@ -163,6 +163,14 @@ class ReturnToOpenerTest {
     }
 
     @Test
+    fun aLinkThatLeadsNowhereAtStartStillOpensTheStartApp() = runComposeUiTest {
+        val superizer = host()
+        superizer.route.deliver("nowhere://app/missing/x")
+        setContent { SuperizerShell(superizer) }
+        waitFor("main:place")
+    }
+
+    @Test
     fun withoutAStartAppACleanStartIsHomeAsBefore() = runComposeUiTest {
         val superizer = host(start = false)
         setContent { SuperizerShell(superizer) }

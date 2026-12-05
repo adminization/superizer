@@ -259,7 +259,14 @@ public fun SuperizerShell(
         superizer.route.route.filterNotNull().collectLatest {
             val link = superizer.route.consume() ?: return@collectLatest
             val result = superizer.activation.fromDeepLink(link)
-            if (result !is ActivationResult.Success) return@collectLatest
+            if (result !is ActivationResult.Success) {
+                // A link that leads nowhere must not leave a start-app host on an empty Home at start.
+                val start = superizer.startApp
+                if (start != null && destination is ShellDestination.Home && superizer.handler.current.value == null &&
+                    superizer.handler.launch(start).isSuccess
+                ) go(ShellDestination.App(start))
+                return@collectLatest
+            }
             closeCurrent {
                 superizer.forgetOpeners()
                 superizer.activation.apply(result.activation, source = "deeplink")
