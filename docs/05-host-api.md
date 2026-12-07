@@ -226,6 +226,48 @@ connectivity). On Android the lifecycle follows `ON_START`/`ON_STOP`, never
 `ON_RESUME`/`ON_PAUSE`: a permission dialog pauses the activity, and a snapshot written on every one
 of those is a snapshot written on every tap.
 
+### Updates outside a store (`cx.m42.superizer:updates`, 0.13)
+
+A separate artifact, taken by a host for the one build it publishes outside Google Play — an APK on
+the GitHub releases of a public repository, which then updates itself. Never by an app (the layering
+check says so), and never into the Play build: Play forbids an app it distributes to update itself
+by any other route, and `REQUEST_INSTALL_PACKAGES` in a Play manifest needs a declaration. That is
+also why the library's manifest declares nothing — a library manifest reaches every variant.
+
+| Type | Role |
+|---|---|
+| `GithubReleases(repository, tagPrefix = "android-")` | the feed: releases tagged `<prefix><versionCode>`, each carrying the APK and `update.json`; picks the newest, refuses one whose manifest does not describe it, whose APK is not attached, or whose `minSdk` the phone does not meet. Pure — tested on desktop |
+| `AppUpdates` | state (`available`, `busy`, `progress`, `message: UpdateMessage?`, `prompt`, `lastChecked`, `installedVersionCode`) and gestures (`onForeground`, `check`, `install`, `later`, `cancel`, `openReleases`) |
+| `AndroidAppUpdates.get(context, source)` | the Android implementation, one per process: checks every 6 h on `onForeground()`, downloads, verifies size, SHA-256, package, versionCode and **the installed app's signing key**, installs through `PackageInstaller` |
+| `UpdatesSection(updates, versionLabel)` | a `HostSection` for Settings |
+| `UpdateOverlay(updates, langTag)` | the offer and the progress, drawn by the host above its shell, inside its theme |
+| `UpdateStrings`, `updateStringsFor(tag)` | the module's own tables: en, ru, es |
+
+The host's non-store build declares, in its own manifest:
+
+```xml
+<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+<application>
+    <receiver android:name="cx.m42.superizer.updates.InstallResultReceiver" android:exported="false" />
+    <receiver android:name="cx.m42.superizer.updates.UpdatedReceiver" android:exported="false">
+        <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
+    </receiver>
+</application>
+```
+
+In a Kotlin Multiplatform app, put that manifest in a build type of its own (`src/android<Type>`)
+**and name it explicitly** — `android.sourceSets["<type>"].manifest.srcFile(...)`: the Kotlin
+plugin's path is applied after AGP has collected the variant's manifest overlays, and without the
+line the APK silently lacks all three. Take the dependency into that build type alone
+(`sourceSets["android<Type>"].dependencies { implementation(...) }`) so the store build does not
+carry the code either.
+
+What the publishing job writes as `update.json`, read back from the signed APK:
+`versionCode`, `versionName`, `apk` (the asset name), `sha256`, `size`, `signer` (SHA-256 of the
+signing certificate, from `apksigner verify --print-certs`), `minSdk`. A phone holding a store
+install cannot move to this channel in place — the store re-signs with its own key — and is told
+so (`UpdateMessage.OtherKey`) instead of failing obscurely.
+
 ---
 
 ## 4. What each platform needs at startup

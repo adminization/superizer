@@ -22,6 +22,7 @@ val allowedProjectDependencies = mapOf(
     ":ui-kit" to emptySet<String>(),
     ":ui" to setOf(":core", ":ui-theme", ":ui-kit"),
     ":host" to setOf(":core"),
+    ":updates" to setOf(":core", ":ui-kit"),
     ":testing" to setOf(":core", ":ui"),
     ":apps:test-app" to setOf(":core", ":ui-theme", ":ui-kit", ":ui", ":testing"),
     ":fixture" to setOf(":core", ":ui-theme", ":ui-kit", ":ui", ":host", ":testing", ":apps:test-app"),

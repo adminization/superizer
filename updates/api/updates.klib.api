@@ -1,0 +1,292 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <cx.m42.superizer:updates>
+abstract interface cx.m42.superizer.updates/AppUpdates { // cx.m42.superizer.updates/AppUpdates|null[0]
+    abstract val available // cx.m42.superizer.updates/AppUpdates.available|{}available[0]
+        abstract fun <get-available>(): cx.m42.superizer.updates/AvailableUpdate? // cx.m42.superizer.updates/AppUpdates.available.<get-available>|<get-available>(){}[0]
+    abstract val busy // cx.m42.superizer.updates/AppUpdates.busy|{}busy[0]
+        abstract fun <get-busy>(): cx.m42.superizer.updates/AppUpdates.Busy? // cx.m42.superizer.updates/AppUpdates.busy.<get-busy>|<get-busy>(){}[0]
+    abstract val installedVersionCode // cx.m42.superizer.updates/AppUpdates.installedVersionCode|{}installedVersionCode[0]
+        abstract fun <get-installedVersionCode>(): kotlin/Int // cx.m42.superizer.updates/AppUpdates.installedVersionCode.<get-installedVersionCode>|<get-installedVersionCode>(){}[0]
+    abstract val lastChecked // cx.m42.superizer.updates/AppUpdates.lastChecked|{}lastChecked[0]
+        abstract fun <get-lastChecked>(): kotlin/Long // cx.m42.superizer.updates/AppUpdates.lastChecked.<get-lastChecked>|<get-lastChecked>(){}[0]
+    abstract val message // cx.m42.superizer.updates/AppUpdates.message|{}message[0]
+        abstract fun <get-message>(): cx.m42.superizer.updates/UpdateMessage? // cx.m42.superizer.updates/AppUpdates.message.<get-message>|<get-message>(){}[0]
+    abstract val progress // cx.m42.superizer.updates/AppUpdates.progress|{}progress[0]
+        abstract fun <get-progress>(): kotlin/Float // cx.m42.superizer.updates/AppUpdates.progress.<get-progress>|<get-progress>(){}[0]
+    abstract val prompt // cx.m42.superizer.updates/AppUpdates.prompt|{}prompt[0]
+        abstract fun <get-prompt>(): kotlin/Boolean // cx.m42.superizer.updates/AppUpdates.prompt.<get-prompt>|<get-prompt>(){}[0]
+    abstract val source // cx.m42.superizer.updates/AppUpdates.source|{}source[0]
+        abstract fun <get-source>(): cx.m42.superizer.updates/GithubReleases // cx.m42.superizer.updates/AppUpdates.source.<get-source>|<get-source>(){}[0]
+
+    abstract fun cancel() // cx.m42.superizer.updates/AppUpdates.cancel|cancel(){}[0]
+    abstract fun check(kotlin/Boolean = ...) // cx.m42.superizer.updates/AppUpdates.check|check(kotlin.Boolean){}[0]
+    abstract fun install() // cx.m42.superizer.updates/AppUpdates.install|install(){}[0]
+    abstract fun later() // cx.m42.superizer.updates/AppUpdates.later|later(){}[0]
+    abstract fun onForeground() // cx.m42.superizer.updates/AppUpdates.onForeground|onForeground(){}[0]
+    abstract fun openReleases() // cx.m42.superizer.updates/AppUpdates.openReleases|openReleases(){}[0]
+    open fun languageChanged(kotlin/String) // cx.m42.superizer.updates/AppUpdates.languageChanged|languageChanged(kotlin.String){}[0]
+
+    final enum class Busy : kotlin/Enum<cx.m42.superizer.updates/AppUpdates.Busy> { // cx.m42.superizer.updates/AppUpdates.Busy|null[0]
+        enum entry Checking // cx.m42.superizer.updates/AppUpdates.Busy.Checking|null[0]
+        enum entry Downloading // cx.m42.superizer.updates/AppUpdates.Busy.Downloading|null[0]
+        enum entry Installing // cx.m42.superizer.updates/AppUpdates.Busy.Installing|null[0]
+
+        final val entries // cx.m42.superizer.updates/AppUpdates.Busy.entries|#static{}entries[0]
+            final fun <get-entries>(): kotlin.enums/EnumEntries<cx.m42.superizer.updates/AppUpdates.Busy> // cx.m42.superizer.updates/AppUpdates.Busy.entries.<get-entries>|<get-entries>#static(){}[0]
+
+        final fun valueOf(kotlin/String): cx.m42.superizer.updates/AppUpdates.Busy // cx.m42.superizer.updates/AppUpdates.Busy.valueOf|valueOf#static(kotlin.String){}[0]
+        final fun values(): kotlin/Array<cx.m42.superizer.updates/AppUpdates.Busy> // cx.m42.superizer.updates/AppUpdates.Busy.values|values#static(){}[0]
+    }
+}
+
+abstract interface cx.m42.superizer.updates/UpdateStrings { // cx.m42.superizer.updates/UpdateStrings|null[0]
+    abstract val cancel // cx.m42.superizer.updates/UpdateStrings.cancel|{}cancel[0]
+        abstract fun <get-cancel>(): kotlin/String // cx.m42.superizer.updates/UpdateStrings.cancel.<get-cancel>|<get-cancel>(){}[0]
+    abstract val channel // cx.m42.superizer.updates/UpdateStrings.channel|{}channel[0]
+        abstract fun <get-channel>(): kotlin/String // cx.m42.superizer.updates/UpdateStrings.channel.<get-channel>|<get-channel>(){}[0]
+    abstract val check // cx.m42.superizer.updates/UpdateStrings.check|{}check[0]
+        abstract fun <get-check>(): kotlin/String // cx.m42.superizer.updates/UpdateStrings.check.<get-check>|<get-check>(){}[0]
+    abstract val checking // cx.m42.superizer.updates/UpdateStrings.checking|{}checking[0]
+        abstract fun <get-checking>(): kotlin/String // cx.m42.superizer.updates/UpdateStrings.checking.<get-checking>|<get-checking>(){}[0]
+    abstract val hint // cx.m42.superizer.updates/UpdateStrings.hint|{}hint[0]
+        abstract fun <get-hint>(): kotlin/String // cx.m42.superizer.updates/UpdateStrings.hint.<get-hint>|<get-hint>(){}[0]
+    abstract val installing // cx.m42.superizer.updates/UpdateStrings.installing|{}installing[0]
+        abstract fun <get-installing>(): kotlin/String // cx.m42.superizer.updates/UpdateStrings.installing.<get-installing>|<get-installing>(){}[0]
+    abstract val langTag // cx.m42.superizer.updates/UpdateStrings.langTag|{}langTag[0]
+        abstract fun <get-langTag>(): kotlin/String // cx.m42.superizer.updates/UpdateStrings.langTag.<get-langTag>|<get-langTag>(){}[0]
+    abstract val later // cx.m42.superizer.updates/UpdateStrings.later|{}later[0]
+        abstract fun <get-later>(): kotlin/String // cx.m42.superizer.updates/UpdateStrings.later.<get-later>|<get-later>(){}[0]
+    abstract val neverChecked // cx.m42.superizer.updates/UpdateStrings.neverChecked|{}neverChecked[0]
+        abstract fun <get-neverChecked>(): kotlin/String // cx.m42.superizer.updates/UpdateStrings.neverChecked.<get-neverChecked>|<get-neverChecked>(){}[0]
+    abstract val releases // cx.m42.superizer.updates/UpdateStrings.releases|{}releases[0]
+        abstract fun <get-releases>(): kotlin/String // cx.m42.superizer.updates/UpdateStrings.releases.<get-releases>|<get-releases>(){}[0]
+    abstract val title // cx.m42.superizer.updates/UpdateStrings.title|{}title[0]
+        abstract fun <get-title>(): kotlin/String // cx.m42.superizer.updates/UpdateStrings.title.<get-title>|<get-title>(){}[0]
+    abstract val update // cx.m42.superizer.updates/UpdateStrings.update|{}update[0]
+        abstract fun <get-update>(): kotlin/String // cx.m42.superizer.updates/UpdateStrings.update.<get-update>|<get-update>(){}[0]
+    abstract val updatedHint // cx.m42.superizer.updates/UpdateStrings.updatedHint|{}updatedHint[0]
+        abstract fun <get-updatedHint>(): kotlin/String // cx.m42.superizer.updates/UpdateStrings.updatedHint.<get-updatedHint>|<get-updatedHint>(){}[0]
+
+    abstract fun age(kotlin/Long): kotlin/String // cx.m42.superizer.updates/UpdateStrings.age|age(kotlin.Long){}[0]
+    abstract fun available(kotlin/Int): kotlin/String // cx.m42.superizer.updates/UpdateStrings.available|available(kotlin.Int){}[0]
+    abstract fun downloading(kotlin/Int): kotlin/String // cx.m42.superizer.updates/UpdateStrings.downloading|downloading(kotlin.Int){}[0]
+    abstract fun install(kotlin/Int): kotlin/String // cx.m42.superizer.updates/UpdateStrings.install|install(kotlin.Int){}[0]
+    abstract fun installed(kotlin/Int): kotlin/String // cx.m42.superizer.updates/UpdateStrings.installed|installed(kotlin.Int){}[0]
+    abstract fun lastChecked(kotlin/String): kotlin/String // cx.m42.superizer.updates/UpdateStrings.lastChecked|lastChecked(kotlin.String){}[0]
+    abstract fun message(cx.m42.superizer.updates/UpdateMessage): kotlin/String // cx.m42.superizer.updates/UpdateStrings.message|message(cx.m42.superizer.updates.UpdateMessage){}[0]
+    abstract fun promptText(kotlin/Int): kotlin/String // cx.m42.superizer.updates/UpdateStrings.promptText|promptText(kotlin.Int){}[0]
+    abstract fun promptTitle(kotlin/Int): kotlin/String // cx.m42.superizer.updates/UpdateStrings.promptTitle|promptTitle(kotlin.Int){}[0]
+    abstract fun updated(kotlin/Int): kotlin/String // cx.m42.superizer.updates/UpdateStrings.updated|updated(kotlin.Int){}[0]
+}
+
+sealed interface cx.m42.superizer.updates/UpdateMessage { // cx.m42.superizer.updates/UpdateMessage|null[0]
+    final class CheckFailed : cx.m42.superizer.updates/UpdateMessage { // cx.m42.superizer.updates/UpdateMessage.CheckFailed|null[0]
+        constructor <init>(kotlin/String) // cx.m42.superizer.updates/UpdateMessage.CheckFailed.<init>|<init>(kotlin.String){}[0]
+
+        final val reason // cx.m42.superizer.updates/UpdateMessage.CheckFailed.reason|{}reason[0]
+            final fun <get-reason>(): kotlin/String // cx.m42.superizer.updates/UpdateMessage.CheckFailed.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): kotlin/String // cx.m42.superizer.updates/UpdateMessage.CheckFailed.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): cx.m42.superizer.updates/UpdateMessage.CheckFailed // cx.m42.superizer.updates/UpdateMessage.CheckFailed.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // cx.m42.superizer.updates/UpdateMessage.CheckFailed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // cx.m42.superizer.updates/UpdateMessage.CheckFailed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // cx.m42.superizer.updates/UpdateMessage.CheckFailed.toString|toString(){}[0]
+    }
+
+    final class Failed : cx.m42.superizer.updates/UpdateMessage { // cx.m42.superizer.updates/UpdateMessage.Failed|null[0]
+        constructor <init>(kotlin/String) // cx.m42.superizer.updates/UpdateMessage.Failed.<init>|<init>(kotlin.String){}[0]
+
+        final val reason // cx.m42.superizer.updates/UpdateMessage.Failed.reason|{}reason[0]
+            final fun <get-reason>(): kotlin/String // cx.m42.superizer.updates/UpdateMessage.Failed.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): kotlin/String // cx.m42.superizer.updates/UpdateMessage.Failed.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): cx.m42.superizer.updates/UpdateMessage.Failed // cx.m42.superizer.updates/UpdateMessage.Failed.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // cx.m42.superizer.updates/UpdateMessage.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // cx.m42.superizer.updates/UpdateMessage.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // cx.m42.superizer.updates/UpdateMessage.Failed.toString|toString(){}[0]
+    }
+
+    final object AllowInstall : cx.m42.superizer.updates/UpdateMessage { // cx.m42.superizer.updates/UpdateMessage.AllowInstall|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // cx.m42.superizer.updates/UpdateMessage.AllowInstall.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // cx.m42.superizer.updates/UpdateMessage.AllowInstall.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // cx.m42.superizer.updates/UpdateMessage.AllowInstall.toString|toString(){}[0]
+    }
+
+    final object AllowInstallManual : cx.m42.superizer.updates/UpdateMessage { // cx.m42.superizer.updates/UpdateMessage.AllowInstallManual|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // cx.m42.superizer.updates/UpdateMessage.AllowInstallManual.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // cx.m42.superizer.updates/UpdateMessage.AllowInstallManual.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // cx.m42.superizer.updates/UpdateMessage.AllowInstallManual.toString|toString(){}[0]
+    }
+
+    final object Cancelled : cx.m42.superizer.updates/UpdateMessage { // cx.m42.superizer.updates/UpdateMessage.Cancelled|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // cx.m42.superizer.updates/UpdateMessage.Cancelled.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // cx.m42.superizer.updates/UpdateMessage.Cancelled.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // cx.m42.superizer.updates/UpdateMessage.Cancelled.toString|toString(){}[0]
+    }
+
+    final object OtherKey : cx.m42.superizer.updates/UpdateMessage { // cx.m42.superizer.updates/UpdateMessage.OtherKey|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // cx.m42.superizer.updates/UpdateMessage.OtherKey.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // cx.m42.superizer.updates/UpdateMessage.OtherKey.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // cx.m42.superizer.updates/UpdateMessage.OtherKey.toString|toString(){}[0]
+    }
+
+    final object UpToDate : cx.m42.superizer.updates/UpdateMessage { // cx.m42.superizer.updates/UpdateMessage.UpToDate|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // cx.m42.superizer.updates/UpdateMessage.UpToDate.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // cx.m42.superizer.updates/UpdateMessage.UpToDate.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // cx.m42.superizer.updates/UpdateMessage.UpToDate.toString|toString(){}[0]
+    }
+}
+
+final class cx.m42.superizer.updates/AvailableUpdate { // cx.m42.superizer.updates/AvailableUpdate|null[0]
+    constructor <init>(cx.m42.superizer.updates/Release, cx.m42.superizer.updates/UpdateManifest, kotlin/String) // cx.m42.superizer.updates/AvailableUpdate.<init>|<init>(cx.m42.superizer.updates.Release;cx.m42.superizer.updates.UpdateManifest;kotlin.String){}[0]
+
+    final val apkUrl // cx.m42.superizer.updates/AvailableUpdate.apkUrl|{}apkUrl[0]
+        final fun <get-apkUrl>(): kotlin/String // cx.m42.superizer.updates/AvailableUpdate.apkUrl.<get-apkUrl>|<get-apkUrl>(){}[0]
+    final val manifest // cx.m42.superizer.updates/AvailableUpdate.manifest|{}manifest[0]
+        final fun <get-manifest>(): cx.m42.superizer.updates/UpdateManifest // cx.m42.superizer.updates/AvailableUpdate.manifest.<get-manifest>|<get-manifest>(){}[0]
+    final val release // cx.m42.superizer.updates/AvailableUpdate.release|{}release[0]
+        final fun <get-release>(): cx.m42.superizer.updates/Release // cx.m42.superizer.updates/AvailableUpdate.release.<get-release>|<get-release>(){}[0]
+    final val versionCode // cx.m42.superizer.updates/AvailableUpdate.versionCode|{}versionCode[0]
+        final fun <get-versionCode>(): kotlin/Int // cx.m42.superizer.updates/AvailableUpdate.versionCode.<get-versionCode>|<get-versionCode>(){}[0]
+
+    final fun component1(): cx.m42.superizer.updates/Release // cx.m42.superizer.updates/AvailableUpdate.component1|component1(){}[0]
+    final fun component2(): cx.m42.superizer.updates/UpdateManifest // cx.m42.superizer.updates/AvailableUpdate.component2|component2(){}[0]
+    final fun component3(): kotlin/String // cx.m42.superizer.updates/AvailableUpdate.component3|component3(){}[0]
+    final fun copy(cx.m42.superizer.updates/Release = ..., cx.m42.superizer.updates/UpdateManifest = ..., kotlin/String = ...): cx.m42.superizer.updates/AvailableUpdate // cx.m42.superizer.updates/AvailableUpdate.copy|copy(cx.m42.superizer.updates.Release;cx.m42.superizer.updates.UpdateManifest;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // cx.m42.superizer.updates/AvailableUpdate.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // cx.m42.superizer.updates/AvailableUpdate.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // cx.m42.superizer.updates/AvailableUpdate.toString|toString(){}[0]
+}
+
+final class cx.m42.superizer.updates/GithubReleases { // cx.m42.superizer.updates/GithubReleases|null[0]
+    constructor <init>(kotlin/String, kotlin/String = ...) // cx.m42.superizer.updates/GithubReleases.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val downloadPrefix // cx.m42.superizer.updates/GithubReleases.downloadPrefix|{}downloadPrefix[0]
+        final fun <get-downloadPrefix>(): kotlin/String // cx.m42.superizer.updates/GithubReleases.downloadPrefix.<get-downloadPrefix>|<get-downloadPrefix>(){}[0]
+    final val releasesPage // cx.m42.superizer.updates/GithubReleases.releasesPage|{}releasesPage[0]
+        final fun <get-releasesPage>(): kotlin/String // cx.m42.superizer.updates/GithubReleases.releasesPage.<get-releasesPage>|<get-releasesPage>(){}[0]
+    final val releasesUrl // cx.m42.superizer.updates/GithubReleases.releasesUrl|{}releasesUrl[0]
+        final fun <get-releasesUrl>(): kotlin/String // cx.m42.superizer.updates/GithubReleases.releasesUrl.<get-releasesUrl>|<get-releasesUrl>(){}[0]
+    final val repository // cx.m42.superizer.updates/GithubReleases.repository|{}repository[0]
+        final fun <get-repository>(): kotlin/String // cx.m42.superizer.updates/GithubReleases.repository.<get-repository>|<get-repository>(){}[0]
+    final val tagPrefix // cx.m42.superizer.updates/GithubReleases.tagPrefix|{}tagPrefix[0]
+        final fun <get-tagPrefix>(): kotlin/String // cx.m42.superizer.updates/GithubReleases.tagPrefix.<get-tagPrefix>|<get-tagPrefix>(){}[0]
+
+    final fun newestRelease(kotlin/String): cx.m42.superizer.updates/Release? // cx.m42.superizer.updates/GithubReleases.newestRelease|newestRelease(kotlin.String){}[0]
+    final fun offer(cx.m42.superizer.updates/Release, cx.m42.superizer.updates/UpdateManifest, kotlin/Int, kotlin/Int): cx.m42.superizer.updates/AvailableUpdate? // cx.m42.superizer.updates/GithubReleases.offer|offer(cx.m42.superizer.updates.Release;cx.m42.superizer.updates.UpdateManifest;kotlin.Int;kotlin.Int){}[0]
+    final fun versionCode(kotlin/String): kotlin/Int? // cx.m42.superizer.updates/GithubReleases.versionCode|versionCode(kotlin.String){}[0]
+
+    final object Companion { // cx.m42.superizer.updates/GithubReleases.Companion|null[0]
+        final const val MANIFEST_ASSET // cx.m42.superizer.updates/GithubReleases.Companion.MANIFEST_ASSET|{}MANIFEST_ASSET[0]
+            final fun <get-MANIFEST_ASSET>(): kotlin/String // cx.m42.superizer.updates/GithubReleases.Companion.MANIFEST_ASSET.<get-MANIFEST_ASSET>|<get-MANIFEST_ASSET>(){}[0]
+
+        final fun hex(kotlin/ByteArray): kotlin/String // cx.m42.superizer.updates/GithubReleases.Companion.hex|hex(kotlin.ByteArray){}[0]
+        final fun isSha256(kotlin/String): kotlin/Boolean // cx.m42.superizer.updates/GithubReleases.Companion.isSha256|isSha256(kotlin.String){}[0]
+        final fun manifest(kotlin/String): cx.m42.superizer.updates/UpdateManifest // cx.m42.superizer.updates/GithubReleases.Companion.manifest|manifest(kotlin.String){}[0]
+    }
+}
+
+final class cx.m42.superizer.updates/Release { // cx.m42.superizer.updates/Release|null[0]
+    constructor <init>(kotlin/String, kotlin/Int, kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String>, kotlin/String, kotlin/String) // cx.m42.superizer.updates/Release.<init>|<init>(kotlin.String;kotlin.Int;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.String;kotlin.String){}[0]
+
+    final val assets // cx.m42.superizer.updates/Release.assets|{}assets[0]
+        final fun <get-assets>(): kotlin.collections/Map<kotlin/String, kotlin/String> // cx.m42.superizer.updates/Release.assets.<get-assets>|<get-assets>(){}[0]
+    final val manifestUrl // cx.m42.superizer.updates/Release.manifestUrl|{}manifestUrl[0]
+        final fun <get-manifestUrl>(): kotlin/String // cx.m42.superizer.updates/Release.manifestUrl.<get-manifestUrl>|<get-manifestUrl>(){}[0]
+    final val notes // cx.m42.superizer.updates/Release.notes|{}notes[0]
+        final fun <get-notes>(): kotlin/String // cx.m42.superizer.updates/Release.notes.<get-notes>|<get-notes>(){}[0]
+    final val pageUrl // cx.m42.superizer.updates/Release.pageUrl|{}pageUrl[0]
+        final fun <get-pageUrl>(): kotlin/String // cx.m42.superizer.updates/Release.pageUrl.<get-pageUrl>|<get-pageUrl>(){}[0]
+    final val tag // cx.m42.superizer.updates/Release.tag|{}tag[0]
+        final fun <get-tag>(): kotlin/String // cx.m42.superizer.updates/Release.tag.<get-tag>|<get-tag>(){}[0]
+    final val versionCode // cx.m42.superizer.updates/Release.versionCode|{}versionCode[0]
+        final fun <get-versionCode>(): kotlin/Int // cx.m42.superizer.updates/Release.versionCode.<get-versionCode>|<get-versionCode>(){}[0]
+
+    final fun component1(): kotlin/String // cx.m42.superizer.updates/Release.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // cx.m42.superizer.updates/Release.component2|component2(){}[0]
+    final fun component3(): kotlin/String // cx.m42.superizer.updates/Release.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/Map<kotlin/String, kotlin/String> // cx.m42.superizer.updates/Release.component4|component4(){}[0]
+    final fun component5(): kotlin/String // cx.m42.superizer.updates/Release.component5|component5(){}[0]
+    final fun component6(): kotlin/String // cx.m42.superizer.updates/Release.component6|component6(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/Int = ..., kotlin/String = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin/String = ..., kotlin/String = ...): cx.m42.superizer.updates/Release // cx.m42.superizer.updates/Release.copy|copy(kotlin.String;kotlin.Int;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // cx.m42.superizer.updates/Release.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // cx.m42.superizer.updates/Release.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // cx.m42.superizer.updates/Release.toString|toString(){}[0]
+}
+
+final class cx.m42.superizer.updates/UpdateManifest { // cx.m42.superizer.updates/UpdateManifest|null[0]
+    constructor <init>(kotlin/Int, kotlin/String, kotlin/String, kotlin/String, kotlin/Long, kotlin/String, kotlin/Int) // cx.m42.superizer.updates/UpdateManifest.<init>|<init>(kotlin.Int;kotlin.String;kotlin.String;kotlin.String;kotlin.Long;kotlin.String;kotlin.Int){}[0]
+
+    final val apk // cx.m42.superizer.updates/UpdateManifest.apk|{}apk[0]
+        final fun <get-apk>(): kotlin/String // cx.m42.superizer.updates/UpdateManifest.apk.<get-apk>|<get-apk>(){}[0]
+    final val minSdk // cx.m42.superizer.updates/UpdateManifest.minSdk|{}minSdk[0]
+        final fun <get-minSdk>(): kotlin/Int // cx.m42.superizer.updates/UpdateManifest.minSdk.<get-minSdk>|<get-minSdk>(){}[0]
+    final val sha256 // cx.m42.superizer.updates/UpdateManifest.sha256|{}sha256[0]
+        final fun <get-sha256>(): kotlin/String // cx.m42.superizer.updates/UpdateManifest.sha256.<get-sha256>|<get-sha256>(){}[0]
+    final val signer // cx.m42.superizer.updates/UpdateManifest.signer|{}signer[0]
+        final fun <get-signer>(): kotlin/String // cx.m42.superizer.updates/UpdateManifest.signer.<get-signer>|<get-signer>(){}[0]
+    final val size // cx.m42.superizer.updates/UpdateManifest.size|{}size[0]
+        final fun <get-size>(): kotlin/Long // cx.m42.superizer.updates/UpdateManifest.size.<get-size>|<get-size>(){}[0]
+    final val versionCode // cx.m42.superizer.updates/UpdateManifest.versionCode|{}versionCode[0]
+        final fun <get-versionCode>(): kotlin/Int // cx.m42.superizer.updates/UpdateManifest.versionCode.<get-versionCode>|<get-versionCode>(){}[0]
+    final val versionName // cx.m42.superizer.updates/UpdateManifest.versionName|{}versionName[0]
+        final fun <get-versionName>(): kotlin/String // cx.m42.superizer.updates/UpdateManifest.versionName.<get-versionName>|<get-versionName>(){}[0]
+
+    final fun component1(): kotlin/Int // cx.m42.superizer.updates/UpdateManifest.component1|component1(){}[0]
+    final fun component2(): kotlin/String // cx.m42.superizer.updates/UpdateManifest.component2|component2(){}[0]
+    final fun component3(): kotlin/String // cx.m42.superizer.updates/UpdateManifest.component3|component3(){}[0]
+    final fun component4(): kotlin/String // cx.m42.superizer.updates/UpdateManifest.component4|component4(){}[0]
+    final fun component5(): kotlin/Long // cx.m42.superizer.updates/UpdateManifest.component5|component5(){}[0]
+    final fun component6(): kotlin/String // cx.m42.superizer.updates/UpdateManifest.component6|component6(){}[0]
+    final fun component7(): kotlin/Int // cx.m42.superizer.updates/UpdateManifest.component7|component7(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/Long = ..., kotlin/String = ..., kotlin/Int = ...): cx.m42.superizer.updates/UpdateManifest // cx.m42.superizer.updates/UpdateManifest.copy|copy(kotlin.Int;kotlin.String;kotlin.String;kotlin.String;kotlin.Long;kotlin.String;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // cx.m42.superizer.updates/UpdateManifest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // cx.m42.superizer.updates/UpdateManifest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // cx.m42.superizer.updates/UpdateManifest.toString|toString(){}[0]
+}
+
+final class cx.m42.superizer.updates/UpdatesSection : cx.m42.superizer/HostSection { // cx.m42.superizer.updates/UpdatesSection|null[0]
+    constructor <init>(cx.m42.superizer.updates/AppUpdates, kotlin/String? = ...) // cx.m42.superizer.updates/UpdatesSection.<init>|<init>(cx.m42.superizer.updates.AppUpdates;kotlin.String?){}[0]
+
+    final val id // cx.m42.superizer.updates/UpdatesSection.id|{}id[0]
+        final fun <get-id>(): kotlin/String // cx.m42.superizer.updates/UpdatesSection.id.<get-id>|<get-id>(){}[0]
+
+    final fun Content(cx.m42.superizer/Superizer, kotlin/Function1<cx.m42.superizer/HostScreen, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int) // cx.m42.superizer.updates/UpdatesSection.Content|Content(cx.m42.superizer.Superizer;kotlin.Function1<cx.m42.superizer.HostScreen,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+    final fun title(kotlin/String): kotlin/String // cx.m42.superizer.updates/UpdatesSection.title|title(kotlin.String){}[0]
+}
+
+final val cx.m42.superizer.updates/UpdateStringTables // cx.m42.superizer.updates/UpdateStringTables|{}UpdateStringTables[0]
+    final fun <get-UpdateStringTables>(): kotlin.collections/Map<kotlin/String, cx.m42.superizer.updates/UpdateStrings> // cx.m42.superizer.updates/UpdateStringTables.<get-UpdateStringTables>|<get-UpdateStringTables>(){}[0]
+final val cx.m42.superizer.updates/cx_m42_superizer_updates_AvailableUpdate$stableprop // cx.m42.superizer.updates/cx_m42_superizer_updates_AvailableUpdate$stableprop|#static{}cx_m42_superizer_updates_AvailableUpdate$stableprop[0]
+final val cx.m42.superizer.updates/cx_m42_superizer_updates_GithubReleases$stableprop // cx.m42.superizer.updates/cx_m42_superizer_updates_GithubReleases$stableprop|#static{}cx_m42_superizer_updates_GithubReleases$stableprop[0]
+final val cx.m42.superizer.updates/cx_m42_superizer_updates_Release$stableprop // cx.m42.superizer.updates/cx_m42_superizer_updates_Release$stableprop|#static{}cx_m42_superizer_updates_Release$stableprop[0]
+final val cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateManifest$stableprop // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateManifest$stableprop|#static{}cx_m42_superizer_updates_UpdateManifest$stableprop[0]
+final val cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_AllowInstall$stableprop // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_AllowInstall$stableprop|#static{}cx_m42_superizer_updates_UpdateMessage_AllowInstall$stableprop[0]
+final val cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_AllowInstallManual$stableprop // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_AllowInstallManual$stableprop|#static{}cx_m42_superizer_updates_UpdateMessage_AllowInstallManual$stableprop[0]
+final val cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_Cancelled$stableprop // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_Cancelled$stableprop|#static{}cx_m42_superizer_updates_UpdateMessage_Cancelled$stableprop[0]
+final val cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_CheckFailed$stableprop // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_CheckFailed$stableprop|#static{}cx_m42_superizer_updates_UpdateMessage_CheckFailed$stableprop[0]
+final val cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_Failed$stableprop // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_Failed$stableprop|#static{}cx_m42_superizer_updates_UpdateMessage_Failed$stableprop[0]
+final val cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_OtherKey$stableprop // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_OtherKey$stableprop|#static{}cx_m42_superizer_updates_UpdateMessage_OtherKey$stableprop[0]
+final val cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_UpToDate$stableprop // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_UpToDate$stableprop|#static{}cx_m42_superizer_updates_UpdateMessage_UpToDate$stableprop[0]
+final val cx.m42.superizer.updates/cx_m42_superizer_updates_UpdatesSection$stableprop // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdatesSection$stableprop|#static{}cx_m42_superizer_updates_UpdatesSection$stableprop[0]
+
+final fun cx.m42.superizer.updates/UpdateOverlay(cx.m42.superizer.updates/AppUpdates, kotlin/String, androidx.compose.runtime/Composer?, kotlin/Int) // cx.m42.superizer.updates/UpdateOverlay|UpdateOverlay(cx.m42.superizer.updates.AppUpdates;kotlin.String;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun cx.m42.superizer.updates/cx_m42_superizer_updates_AvailableUpdate$stableprop_getter(): kotlin/Int // cx.m42.superizer.updates/cx_m42_superizer_updates_AvailableUpdate$stableprop_getter|cx_m42_superizer_updates_AvailableUpdate$stableprop_getter(){}[0]
+final fun cx.m42.superizer.updates/cx_m42_superizer_updates_GithubReleases$stableprop_getter(): kotlin/Int // cx.m42.superizer.updates/cx_m42_superizer_updates_GithubReleases$stableprop_getter|cx_m42_superizer_updates_GithubReleases$stableprop_getter(){}[0]
+final fun cx.m42.superizer.updates/cx_m42_superizer_updates_Release$stableprop_getter(): kotlin/Int // cx.m42.superizer.updates/cx_m42_superizer_updates_Release$stableprop_getter|cx_m42_superizer_updates_Release$stableprop_getter(){}[0]
+final fun cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateManifest$stableprop_getter(): kotlin/Int // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateManifest$stableprop_getter|cx_m42_superizer_updates_UpdateManifest$stableprop_getter(){}[0]
+final fun cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_AllowInstall$stableprop_getter(): kotlin/Int // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_AllowInstall$stableprop_getter|cx_m42_superizer_updates_UpdateMessage_AllowInstall$stableprop_getter(){}[0]
+final fun cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_AllowInstallManual$stableprop_getter(): kotlin/Int // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_AllowInstallManual$stableprop_getter|cx_m42_superizer_updates_UpdateMessage_AllowInstallManual$stableprop_getter(){}[0]
+final fun cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_Cancelled$stableprop_getter(): kotlin/Int // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_Cancelled$stableprop_getter|cx_m42_superizer_updates_UpdateMessage_Cancelled$stableprop_getter(){}[0]
+final fun cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_CheckFailed$stableprop_getter(): kotlin/Int // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_CheckFailed$stableprop_getter|cx_m42_superizer_updates_UpdateMessage_CheckFailed$stableprop_getter(){}[0]
+final fun cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_Failed$stableprop_getter(): kotlin/Int // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_Failed$stableprop_getter|cx_m42_superizer_updates_UpdateMessage_Failed$stableprop_getter(){}[0]
+final fun cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_OtherKey$stableprop_getter(): kotlin/Int // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_OtherKey$stableprop_getter|cx_m42_superizer_updates_UpdateMessage_OtherKey$stableprop_getter(){}[0]
+final fun cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_UpToDate$stableprop_getter(): kotlin/Int // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdateMessage_UpToDate$stableprop_getter|cx_m42_superizer_updates_UpdateMessage_UpToDate$stableprop_getter(){}[0]
+final fun cx.m42.superizer.updates/cx_m42_superizer_updates_UpdatesSection$stableprop_getter(): kotlin/Int // cx.m42.superizer.updates/cx_m42_superizer_updates_UpdatesSection$stableprop_getter|cx_m42_superizer_updates_UpdatesSection$stableprop_getter(){}[0]
+final fun cx.m42.superizer.updates/updateStringsFor(kotlin/String): cx.m42.superizer.updates/UpdateStrings // cx.m42.superizer.updates/updateStringsFor|updateStringsFor(kotlin.String){}[0]

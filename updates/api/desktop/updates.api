@@ -1,0 +1,229 @@
+public abstract interface class cx/m42/superizer/updates/AppUpdates {
+	public abstract fun cancel ()V
+	public abstract fun check (Z)V
+	public static synthetic fun check$default (Lcx/m42/superizer/updates/AppUpdates;ZILjava/lang/Object;)V
+	public abstract fun getAvailable ()Lcx/m42/superizer/updates/AvailableUpdate;
+	public abstract fun getBusy ()Lcx/m42/superizer/updates/AppUpdates$Busy;
+	public abstract fun getInstalledVersionCode ()I
+	public abstract fun getLastChecked ()J
+	public abstract fun getMessage ()Lcx/m42/superizer/updates/UpdateMessage;
+	public abstract fun getProgress ()F
+	public abstract fun getPrompt ()Z
+	public abstract fun getSource ()Lcx/m42/superizer/updates/GithubReleases;
+	public abstract fun install ()V
+	public fun languageChanged (Ljava/lang/String;)V
+	public abstract fun later ()V
+	public abstract fun onForeground ()V
+	public abstract fun openReleases ()V
+}
+
+public final class cx/m42/superizer/updates/AppUpdates$Busy : java/lang/Enum {
+	public static final field Checking Lcx/m42/superizer/updates/AppUpdates$Busy;
+	public static final field Downloading Lcx/m42/superizer/updates/AppUpdates$Busy;
+	public static final field Installing Lcx/m42/superizer/updates/AppUpdates$Busy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcx/m42/superizer/updates/AppUpdates$Busy;
+	public static fun values ()[Lcx/m42/superizer/updates/AppUpdates$Busy;
+}
+
+public final class cx/m42/superizer/updates/AppUpdates$DefaultImpls {
+	public static synthetic fun check$default (Lcx/m42/superizer/updates/AppUpdates;ZILjava/lang/Object;)V
+	public static fun languageChanged (Lcx/m42/superizer/updates/AppUpdates;Ljava/lang/String;)V
+}
+
+public final class cx/m42/superizer/updates/AvailableUpdate {
+	public static final field $stable I
+	public fun <init> (Lcx/m42/superizer/updates/Release;Lcx/m42/superizer/updates/UpdateManifest;Ljava/lang/String;)V
+	public final fun component1 ()Lcx/m42/superizer/updates/Release;
+	public final fun component2 ()Lcx/m42/superizer/updates/UpdateManifest;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lcx/m42/superizer/updates/Release;Lcx/m42/superizer/updates/UpdateManifest;Ljava/lang/String;)Lcx/m42/superizer/updates/AvailableUpdate;
+	public static synthetic fun copy$default (Lcx/m42/superizer/updates/AvailableUpdate;Lcx/m42/superizer/updates/Release;Lcx/m42/superizer/updates/UpdateManifest;Ljava/lang/String;ILjava/lang/Object;)Lcx/m42/superizer/updates/AvailableUpdate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApkUrl ()Ljava/lang/String;
+	public final fun getManifest ()Lcx/m42/superizer/updates/UpdateManifest;
+	public final fun getRelease ()Lcx/m42/superizer/updates/Release;
+	public final fun getVersionCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class cx/m42/superizer/updates/GithubReleases {
+	public static final field $stable I
+	public static final field Companion Lcx/m42/superizer/updates/GithubReleases$Companion;
+	public static final field MANIFEST_ASSET Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDownloadPrefix ()Ljava/lang/String;
+	public final fun getReleasesPage ()Ljava/lang/String;
+	public final fun getReleasesUrl ()Ljava/lang/String;
+	public final fun getRepository ()Ljava/lang/String;
+	public final fun getTagPrefix ()Ljava/lang/String;
+	public final fun newestRelease (Ljava/lang/String;)Lcx/m42/superizer/updates/Release;
+	public final fun offer (Lcx/m42/superizer/updates/Release;Lcx/m42/superizer/updates/UpdateManifest;II)Lcx/m42/superizer/updates/AvailableUpdate;
+	public final fun versionCode (Ljava/lang/String;)Ljava/lang/Integer;
+}
+
+public final class cx/m42/superizer/updates/GithubReleases$Companion {
+	public final fun hex ([B)Ljava/lang/String;
+	public final fun isSha256 (Ljava/lang/String;)Z
+	public final fun manifest (Ljava/lang/String;)Lcx/m42/superizer/updates/UpdateManifest;
+}
+
+public final class cx/m42/superizer/updates/Release {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;ILjava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;)Lcx/m42/superizer/updates/Release;
+	public static synthetic fun copy$default (Lcx/m42/superizer/updates/Release;Ljava/lang/String;ILjava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcx/m42/superizer/updates/Release;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAssets ()Ljava/util/Map;
+	public final fun getManifestUrl ()Ljava/lang/String;
+	public final fun getNotes ()Ljava/lang/String;
+	public final fun getPageUrl ()Ljava/lang/String;
+	public final fun getTag ()Ljava/lang/String;
+	public final fun getVersionCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class cx/m42/superizer/updates/UpdateManifest {
+	public static final field $stable I
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;I)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()J
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()I
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;I)Lcx/m42/superizer/updates/UpdateManifest;
+	public static synthetic fun copy$default (Lcx/m42/superizer/updates/UpdateManifest;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;IILjava/lang/Object;)Lcx/m42/superizer/updates/UpdateManifest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApk ()Ljava/lang/String;
+	public final fun getMinSdk ()I
+	public final fun getSha256 ()Ljava/lang/String;
+	public final fun getSigner ()Ljava/lang/String;
+	public final fun getSize ()J
+	public final fun getVersionCode ()I
+	public final fun getVersionName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class cx/m42/superizer/updates/UpdateMessage {
+}
+
+public final class cx/m42/superizer/updates/UpdateMessage$AllowInstall : cx/m42/superizer/updates/UpdateMessage {
+	public static final field $stable I
+	public static final field INSTANCE Lcx/m42/superizer/updates/UpdateMessage$AllowInstall;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class cx/m42/superizer/updates/UpdateMessage$AllowInstallManual : cx/m42/superizer/updates/UpdateMessage {
+	public static final field $stable I
+	public static final field INSTANCE Lcx/m42/superizer/updates/UpdateMessage$AllowInstallManual;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class cx/m42/superizer/updates/UpdateMessage$Cancelled : cx/m42/superizer/updates/UpdateMessage {
+	public static final field $stable I
+	public static final field INSTANCE Lcx/m42/superizer/updates/UpdateMessage$Cancelled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class cx/m42/superizer/updates/UpdateMessage$CheckFailed : cx/m42/superizer/updates/UpdateMessage {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcx/m42/superizer/updates/UpdateMessage$CheckFailed;
+	public static synthetic fun copy$default (Lcx/m42/superizer/updates/UpdateMessage$CheckFailed;Ljava/lang/String;ILjava/lang/Object;)Lcx/m42/superizer/updates/UpdateMessage$CheckFailed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class cx/m42/superizer/updates/UpdateMessage$Failed : cx/m42/superizer/updates/UpdateMessage {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcx/m42/superizer/updates/UpdateMessage$Failed;
+	public static synthetic fun copy$default (Lcx/m42/superizer/updates/UpdateMessage$Failed;Ljava/lang/String;ILjava/lang/Object;)Lcx/m42/superizer/updates/UpdateMessage$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class cx/m42/superizer/updates/UpdateMessage$OtherKey : cx/m42/superizer/updates/UpdateMessage {
+	public static final field $stable I
+	public static final field INSTANCE Lcx/m42/superizer/updates/UpdateMessage$OtherKey;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class cx/m42/superizer/updates/UpdateMessage$UpToDate : cx/m42/superizer/updates/UpdateMessage {
+	public static final field $stable I
+	public static final field INSTANCE Lcx/m42/superizer/updates/UpdateMessage$UpToDate;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class cx/m42/superizer/updates/UpdateStrings {
+	public abstract fun age (J)Ljava/lang/String;
+	public abstract fun available (I)Ljava/lang/String;
+	public abstract fun downloading (I)Ljava/lang/String;
+	public abstract fun getCancel ()Ljava/lang/String;
+	public abstract fun getChannel ()Ljava/lang/String;
+	public abstract fun getCheck ()Ljava/lang/String;
+	public abstract fun getChecking ()Ljava/lang/String;
+	public abstract fun getHint ()Ljava/lang/String;
+	public abstract fun getInstalling ()Ljava/lang/String;
+	public abstract fun getLangTag ()Ljava/lang/String;
+	public abstract fun getLater ()Ljava/lang/String;
+	public abstract fun getNeverChecked ()Ljava/lang/String;
+	public abstract fun getReleases ()Ljava/lang/String;
+	public abstract fun getTitle ()Ljava/lang/String;
+	public abstract fun getUpdate ()Ljava/lang/String;
+	public abstract fun getUpdatedHint ()Ljava/lang/String;
+	public abstract fun install (I)Ljava/lang/String;
+	public abstract fun installed (I)Ljava/lang/String;
+	public abstract fun lastChecked (Ljava/lang/String;)Ljava/lang/String;
+	public abstract fun message (Lcx/m42/superizer/updates/UpdateMessage;)Ljava/lang/String;
+	public abstract fun promptText (I)Ljava/lang/String;
+	public abstract fun promptTitle (I)Ljava/lang/String;
+	public abstract fun updated (I)Ljava/lang/String;
+}
+
+public final class cx/m42/superizer/updates/UpdateStringsKt {
+	public static final fun getUpdateStringTables ()Ljava/util/Map;
+	public static final fun updateStringsFor (Ljava/lang/String;)Lcx/m42/superizer/updates/UpdateStrings;
+}
+
+public final class cx/m42/superizer/updates/UpdatesSection : cx/m42/superizer/HostSection {
+	public static final field $stable I
+	public fun <init> (Lcx/m42/superizer/updates/AppUpdates;Ljava/lang/String;)V
+	public synthetic fun <init> (Lcx/m42/superizer/updates/AppUpdates;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun Content (Lcx/m42/superizer/Superizer;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
+	public fun getId ()Ljava/lang/String;
+	public fun title (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class cx/m42/superizer/updates/UpdatesUiKt {
+	public static final fun UpdateOverlay (Lcx/m42/superizer/updates/AppUpdates;Ljava/lang/String;Landroidx/compose/runtime/Composer;I)V
+}
+

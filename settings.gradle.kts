@@ -35,6 +35,7 @@ include(":ui-theme")
 include(":ui-kit")
 include(":ui")
 include(":host")
+include(":updates")
 include(":testing")
 
 // The bench app that exercises every runtime service. It lives here rather than in a host because

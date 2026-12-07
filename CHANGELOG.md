@@ -3,6 +3,16 @@
 Versions are the library's; `contractVersion` is separate and moves only when the app contract
 changes incompatibly. A release that bumps one does not automatically bump the other.
 
+## 0.13.0
+
+- A new artifact, `cx.m42.superizer:updates`: self-update from GitHub Releases for a host's Android
+  build published outside a store — the feed (`GithubReleases`, tested on desktop), the Android
+  implementation (`AndroidAppUpdates`: download, verify size/SHA-256/package/versionCode/signing
+  key, `PackageInstaller`), a Settings section and an overlay with the offer and the progress, and
+  its own strings (en, ru, es). Hosts only; nothing else changes and no host has to take it.
+  The library's manifest is empty on purpose — the host declares the permission and the two
+  receivers in its non-store build (05 §Updates).
+
 ## 0.12.0
 
 - Home opens with a "Recent" row («Недавние»): the last four public apps the person opened, newest
