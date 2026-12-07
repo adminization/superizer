@@ -188,13 +188,37 @@ public fun SuperizerShell(
     var closeDrawer by remember { mutableStateOf<() -> Unit>({}) }
 
     fun go(dest: ShellDestination) {
+        // Home is a new start: no app is waiting to be gone back to any more.
+        if (dest is ShellDestination.Home) superizer.forgetOpeners()
         navDirection = NavDirection.Forward
         destination = dest
     }
 
     fun goBack(dest: ShellDestination) {
+        if (dest is ShellDestination.Home) superizer.forgetOpeners()
         navDirection = NavDirection.Back
         destination = dest
+    }
+
+    /**
+     * Where an app that has just closed leads: to the app that opened it, as it was then; else to
+     * the host's start app; else Home. `navigation.close()` and "back" at its first screen alike.
+     */
+    suspend fun leave(where: ShellDestination.App) {
+        val from = where.from ?: superizer.openerOf(where.id)
+        if (from != null) {
+            val back = superizer.returnFrom(where.id) ?: superizer.handler.launch(from)
+            if (back.isSuccess) {
+                goBack(ShellDestination.App(from, from = superizer.openerOf(from)))
+                return
+            }
+        }
+        val start = superizer.startApp
+        if (start != null && start != where.id && superizer.handler.launch(start).isSuccess) {
+            goBack(ShellDestination.App(start))
+            return
+        }
+        goBack(ShellDestination.Home)
     }
 
     /**
@@ -219,6 +243,7 @@ public fun SuperizerShell(
 
     suspend fun open(id: AppId) {
         closeCurrent {
+            superizer.forgetOpeners()
             superizer.handler.launch(id)
             go(ShellDestination.App(id))
         }
@@ -234,8 +259,16 @@ public fun SuperizerShell(
         superizer.route.route.filterNotNull().collectLatest {
             val link = superizer.route.consume() ?: return@collectLatest
             val result = superizer.activation.fromDeepLink(link)
-            if (result !is ActivationResult.Success) return@collectLatest
+            if (result !is ActivationResult.Success) {
+                // A link that leads nowhere must not leave a start-app host on an empty Home at start.
+                val start = superizer.startApp
+                if (start != null && destination is ShellDestination.Home && superizer.handler.current.value == null &&
+                    superizer.handler.launch(start).isSuccess
+                ) go(ShellDestination.App(start))
+                return@collectLatest
+            }
             closeCurrent {
+                superizer.forgetOpeners()
                 superizer.activation.apply(result.activation, source = "deeplink")
                     .onSuccess { go(ShellDestination.App(result.activation.appId)) }
             }
@@ -249,10 +282,18 @@ public fun SuperizerShell(
             when (command) {
                 // An app opened by another one's link: its first screen has the way back to that one.
                 is cx.m42.superizer.ShellCommand.OpenApp -> go(
-                    ShellDestination.App(command.id, from = (destination as? ShellDestination.App)?.id?.takeIf { it != command.id }),
+                    ShellDestination.App(
+                        command.id,
+                        from = if (command.id == superizer.startApp) null else superizer.openerOf(command.id)
+                            ?: (destination as? ShellDestination.App)?.id?.takeIf { it != command.id },
+                    ),
                 )
                 cx.m42.superizer.ShellCommand.OpenSettings -> go(ShellDestination.Settings(destination))
-                cx.m42.superizer.ShellCommand.Close -> goBack(ShellDestination.Home)
+                // Closed by itself: back to whoever opened it (D16), not to Home.
+                cx.m42.superizer.ShellCommand.Close -> when (val here = destination) {
+                    is ShellDestination.App -> leave(here)
+                    else -> goBack(ShellDestination.Home)
+                }
             }
         }
     }
@@ -261,7 +302,16 @@ public fun SuperizerShell(
     // The other order would open yesterday's screen over the notification someone just tapped.
     LaunchedEffect(superizer) {
         if (superizer.route.route.value != null) return@LaunchedEffect
-        superizer.handler.restoreLastSession()?.onSuccess { go(ShellDestination.App(it.app.id)) }
+        val restored = superizer.handler.restoreLastSession()?.getOrNull()
+        if (restored != null) {
+            go(ShellDestination.App(restored.app.id, from = superizer.openerOf(restored.app.id)))
+            return@LaunchedEffect
+        }
+        // Nothing came back: a host that is one app with helpers starts in that app, not on Home.
+        val start = superizer.startApp ?: return@LaunchedEffect
+        if (superizer.handler.current.value == null && superizer.handler.launch(start).isSuccess) {
+            go(ShellDestination.App(start))
+        }
     }
 
     val strings = hostStringsFor(langTag)
@@ -288,7 +338,9 @@ public fun SuperizerShell(
             // Back means what the top bar's arrow means. Registered above the screens, so an open
             // drawer — whose handler is composed deeper — answers first (D12). Disabled on Home,
             // where back should leave the host, which is what the system does when nobody claims it.
-            SystemBackHandler(enabled = here !is ShellDestination.Home) {
+            // And at the start app's own first screen: there is nothing under it but the platform.
+            val atStart = here is ShellDestination.App && here.id == superizer.startApp && here.from == null
+            SystemBackHandler(enabled = here !is ShellDestination.Home && !atStart) {
                 when (here) {
                     is ShellDestination.Catalog -> goBack(here.from)
                     is ShellDestination.Settings -> goBack(here.from)
@@ -296,7 +348,7 @@ public fun SuperizerShell(
                     ShellDestination.ServiceMenu -> goBack(ShellDestination.Home)
                     ShellDestination.More -> goBack(ShellDestination.Home)
                     is ShellDestination.Host -> goBack(here.from)
-                    is ShellDestination.App -> scope.launch { closeCurrent { goBack(ShellDestination.Home) } }
+                    is ShellDestination.App -> scope.launch { closeCurrent { leave(here) } }
                     ShellDestination.Home -> Unit
                 }
             }
@@ -518,15 +570,7 @@ public fun SuperizerShell(
                             header = header,
                             swipeBack = swipeBack,
                             cameFrom = where.from != null,
-                            onBack = {
-                                scope.launch {
-                                    val from = where.from
-                                    closeCurrent {
-                                        if (from != null && superizer.handler.launch(from).isSuccess) goBack(ShellDestination.App(from))
-                                        else goBack(ShellDestination.Home)
-                                    }
-                                }
-                            },
+                            onBack = { scope.launch { closeCurrent { leave(where) } } },
                             onRetry = { scope.launch { superizer.handler.launch(where.id, force = true) } },
                         )
 

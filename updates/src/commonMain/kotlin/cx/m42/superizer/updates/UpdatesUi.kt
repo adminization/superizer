@@ -3,6 +3,7 @@ package cx.m42.superizer.updates
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -49,7 +50,8 @@ public class UpdatesSection(
             updates.lastChecked > 0 -> words.lastChecked(words.age(ageMinutes(updates.lastChecked)))
             else -> words.neverChecked
         }
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // Settings draws a host section's group bare: the section brings its own inset, as the kit's items do.
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             val installed = words.installed(updates.installedVersionCode)
             FactRow(words.title, if (versionLabel != null) "$versionLabel · $installed" else installed, mono = true)
             FactRow("GitHub", status, Modifier.testTag("updates:status"))

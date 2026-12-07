@@ -65,6 +65,7 @@ import cx.m42.superizer.host.push.PushRouter
 import cx.m42.superizer.host.push.RoutedPush
 import cx.m42.superizer.host.push.TopicStore
 import cx.m42.superizer.host.storage.HomeStore
+import cx.m42.superizer.host.storage.OpenerStore
 import cx.m42.superizer.host.storage.PrefsSnapshotStore
 import cx.m42.superizer.host.storage.PrefsStorageService
 import cx.m42.superizer.host.storage.RecentStore
@@ -174,6 +175,7 @@ public class SuperizerBuilder internal constructor() {
     internal var defaultAccent: String? = null
     internal var accentPicker: Boolean = false
     internal var reopenLastApp: Boolean = false
+    internal var startApp: AppId? = null
     internal var pushServer: String? = null
     internal var deviceApi: DeviceApi? = null
     internal var pushControl: PushControl = PlatformPushControl
@@ -358,6 +360,15 @@ public class SuperizerBuilder internal constructor() {
         reopenLastApp = true
     }
 
+    /**
+     * The app a start opens when no link is waiting and no session comes back — a host that is one
+     * app with helpers around it. Closing an app nothing opened then leads back to it rather than to
+     * Home, and "back" at its own first screen leaves the host. A hidden app is not opened by this.
+     */
+    public fun startApp(id: String) {
+        startApp = AppId(id)
+    }
+
     public fun clock(value: Clock) {
         clock = value
     }
@@ -515,6 +526,21 @@ internal class SuperizerHost(
 
     private val homeStore = HomeStore(builder.home, _events, json)
     override val home: StateFlow<List<AppId>> = homeStore.home
+
+    override val startApp: AppId? = builder.startApp?.takeIf { id -> builder.apps.any { it.manifest.id == id && !it.manifest.metadata.hidden } }
+
+    private val openerStore = OpenerStore(json = json)
+
+    override fun openerOf(id: AppId): AppId? = openerStore.peek(id)?.appId
+
+    override suspend fun returnFrom(id: AppId): Result<HostSession>? {
+        val opener = openerStore.take(id) ?: return null
+        return handler.launch(opener.appId, opener.config, opener.state)
+    }
+
+    override fun forgetOpeners() {
+        openerStore.clear()
+    }
 
     private val recentStore = RecentStore(json = json)
     override val recent: StateFlow<List<AppId>> = recentStore.recent
@@ -973,9 +999,21 @@ internal class SuperizerHost(
                 hostLogger.warn("${from.value} tried to open locked app ${id.value}")
                 return Result.failure(NavigationError.Locked(id))
             }
-            if (!handler.close()) return Result.failure(NavigationError.Vetoed(from))
+            // The opener is closed, but its config and state are kept as the way back (D16):
+            // `close()` in the app it opens, or "back" at that app's first screen, reopens it there.
+            val closed = handler.closeForReturn() ?: return Result.failure(NavigationError.Vetoed(from))
             return handler.launch(id, config)
-                .map { _commands.tryEmit(ShellCommand.OpenApp(id)); AppResult() }
+                .map {
+                    val opener = closed.snapshot
+                    when {
+                        // The start app is the root: nothing stands under it, whoever sent the person there.
+                        id == this@SuperizerHost.startApp -> openerStore.clear()
+                        opener != null && opener.appId != id -> openerStore.put(id, opener)
+                        else -> openerStore.take(id)
+                    }
+                    _commands.tryEmit(ShellCommand.OpenApp(id))
+                    AppResult()
+                }
         }
 
         override suspend fun close() {

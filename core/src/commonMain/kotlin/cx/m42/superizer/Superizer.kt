@@ -54,6 +54,28 @@ public interface Superizer {
      */
     public val recent: StateFlow<List<AppId>> get() = NoRecent
 
+    /**
+     * The app a start opens when no link is waiting and no session comes back (`SuperizerBuilder.startApp`).
+     * Null — Home, as always. With one, closing an app that nothing opened leads to it rather than to
+     * Home, and "back" at its own first screen is the platform's: it leaves the host.
+     */
+    public val startApp: AppId? get() = null
+
+    /**
+     * The app that opened [id] through `navigation.openApp` and is waiting for it to close, or null.
+     * Kept across a restart: an app restored after a process death still goes back to its opener.
+     */
+    public fun openerOf(id: AppId): AppId? = null
+
+    /**
+     * Reopens the app that opened [id], with the config and the state it had when it did — what
+     * `navigation.close()` and "back" at [id]'s first screen mean. Null when [id] has no opener.
+     */
+    public suspend fun returnFrom(id: AppId): Result<AppSession>? = null
+
+    /** Forgets every way back: the person went Home, or a link or a tile started somewhere new. */
+    public fun forgetOpeners() {}
+
     /** Puts a visible app on Home. A locked hidden app or an unknown id is ignored, not revealed. */
     public suspend fun addToHome(id: AppId)
 

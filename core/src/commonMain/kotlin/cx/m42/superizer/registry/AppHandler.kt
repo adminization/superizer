@@ -53,6 +53,9 @@ public data class SessionSnapshot(
     val savedAt: Long,
 )
 
+/** What [AppHandler.closeForReturn] closed: the way back to it, or null when nothing was open or it was secret. */
+public data class ReturnClose(val snapshot: SessionSnapshot?)
+
 /** Where [SessionSnapshot] lives. Host storage, one key; a fake in tests. */
 public interface SnapshotStore {
     public suspend fun save(snapshot: SessionSnapshot)
@@ -288,6 +291,34 @@ public class AppHandler(
      */
     public suspend fun close(force: Boolean = false): Boolean =
         gate.withLock { closeLocked(force, keepSnapshot = false) }
+
+    /**
+     * Closes the open app on the way to another one it is opening (`navigation.openApp`), and hands
+     * back what reopening it later needs — its config and the state it saved — rather than keeping
+     * that as the session. The way back is the caller's to store (`Superizer.returnFrom`).
+     *
+     * @return null when the app vetoed and [force] was not set; a snapshot with no state for a
+     *   secret app, which leaves nothing behind; an empty result when nothing was open.
+     */
+    public suspend fun closeForReturn(force: Boolean = false): ReturnClose? = gate.withLock {
+        val session = _current.value ?: return@withLock ReturnClose(null)
+        if (!force) {
+            val agreed = runCatching { session.instance.onCloseRequested() }.getOrDefault(true)
+            if (!agreed) return@withLock null
+        }
+        val snapshot = if (session.app.secret) {
+            null
+        } else {
+            SessionSnapshot(
+                session.app.id,
+                session.app.kept(session.config),
+                runCatching { session.instance.saveState() }.getOrNull(),
+                clock.now(),
+            )
+        }
+        closeLocked(force = true, keepSnapshot = false)
+        ReturnClose(snapshot)
+    }
 
     private suspend fun closeLocked(force: Boolean, keepSnapshot: Boolean): Boolean {
         val session = _current.value ?: return true

@@ -46,6 +46,7 @@ event ring buffer.
 | `contexts(port: ContextPort)` | `ContextPort.Single` | what the host is pointed at — servers, accounts — and the switcher at the top of the drawer. See below. |
 | `qrScanner(scan: suspend () -> String?)` | none | the camera behind Activate's scan button. Since 0.8.2 apps get it too, as `QrScanner`. |
 | `accent(default: String?, picker: Boolean = true)` (0.11) | graphite, no picker | the accent the host starts with (`"violet"` — a `KitAccent.id`) and whether Settings lets the person pick another |
+| `startApp(id: String)` (0.14) | none — Home | the app a start with no link and no session to restore opens instead of Home; closing an app that nothing opened leads to it, and back on its first screen is the platform's (leaves the host). For a host that is one app plus its helpers |
 | `reopenLastApp()` (0.11) | off | the app open at the last stop comes back on start however long ago — its state only within a day. Off: a day-old session is dropped and Home opens |
 | `appFolders(root: String?)` | the platform's | where each app's `AppFolder` goes: `<root>/<app id>`. Unset: `<documents>/<host name>` on desktop, the host's Documents on iOS, its external files dir on Android, none on the web. `null` offers no folders. See below. |
 

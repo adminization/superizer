@@ -456,3 +456,9 @@ final fun cx.m42.superizer.ui.shell/cx_m42_superizer_ui_shell_ShellDestination_M
 final fun cx.m42.superizer.ui.shell/cx_m42_superizer_ui_shell_ShellDestination_ServiceMenu$stableprop_getter(): kotlin/Int // cx.m42.superizer.ui.shell/cx_m42_superizer_ui_shell_ShellDestination_ServiceMenu$stableprop_getter|cx_m42_superizer_ui_shell_ShellDestination_ServiceMenu$stableprop_getter(){}[0]
 final fun cx.m42.superizer.ui.shell/cx_m42_superizer_ui_shell_ShellDestination_Settings$stableprop_getter(): kotlin/Int // cx.m42.superizer.ui.shell/cx_m42_superizer_ui_shell_ShellDestination_Settings$stableprop_getter|cx_m42_superizer_ui_shell_ShellDestination_Settings$stableprop_getter(){}[0]
 final fun cx.m42.superizer.ui.shell/cx_m42_superizer_ui_shell_ShellScope$stableprop_getter(): kotlin/Int // cx.m42.superizer.ui.shell/cx_m42_superizer_ui_shell_ShellScope$stableprop_getter|cx_m42_superizer_ui_shell_ShellScope$stableprop_getter(){}[0]
+
+// Targets: [wasmJs]
+final val cx.m42.superizer.ui.platform/cx_m42_superizer_ui_platform_BrowserBack_Claim$stableprop // cx.m42.superizer.ui.platform/cx_m42_superizer_ui_platform_BrowserBack_Claim$stableprop|#static{}cx_m42_superizer_ui_platform_BrowserBack_Claim$stableprop[0]
+
+// Targets: [wasmJs]
+final fun cx.m42.superizer.ui.platform/cx_m42_superizer_ui_platform_BrowserBack_Claim$stableprop_getter(): kotlin/Int // cx.m42.superizer.ui.platform/cx_m42_superizer_ui_platform_BrowserBack_Claim$stableprop_getter|cx_m42_superizer_ui_platform_BrowserBack_Claim$stableprop_getter(){}[0]

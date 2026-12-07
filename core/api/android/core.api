@@ -189,6 +189,7 @@ public abstract interface class cx/m42/superizer/Superizer {
 	public static final field Companion Lcx/m42/superizer/Superizer$Companion;
 	public fun activity ()V
 	public abstract fun addToHome-HNJm7k8 (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun forgetOpeners ()V
 	public fun getActivateBanners ()Ljava/util/List;
 	public fun getActivateEntry ()Lcx/m42/superizer/ActivateEntry;
 	public abstract fun getActivation ()Lcx/m42/superizer/ActivationPort;
@@ -211,9 +212,12 @@ public abstract interface class cx/m42/superizer/Superizer {
 	public abstract fun getRoute ()Lcx/m42/superizer/RoutePort;
 	public abstract fun getSecrets ()Lcx/m42/superizer/secrets/SecretsPort;
 	public abstract fun getSettings ()Lcx/m42/superizer/HostSettingsPort;
+	public fun getStartApp-oQ6rsvY ()Ljava/lang/String;
 	public abstract fun getStorage ()Lcx/m42/superizer/diagnostics/StorageDiagnostics;
 	public abstract fun getUnlocked ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun openerOf-nB8M14o (Ljava/lang/String;)Ljava/lang/String;
 	public abstract fun removeFromHome-HNJm7k8 (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun returnFrom-fAbtyNg (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class cx/m42/superizer/Superizer$Companion {
@@ -221,12 +225,16 @@ public final class cx/m42/superizer/Superizer$Companion {
 
 public final class cx/m42/superizer/Superizer$DefaultImpls {
 	public static fun activity (Lcx/m42/superizer/Superizer;)V
+	public static fun forgetOpeners (Lcx/m42/superizer/Superizer;)V
 	public static fun getActivateBanners (Lcx/m42/superizer/Superizer;)Ljava/util/List;
 	public static fun getActivateEntry (Lcx/m42/superizer/Superizer;)Lcx/m42/superizer/ActivateEntry;
 	public static fun getCodeScreens (Lcx/m42/superizer/Superizer;)Ljava/util/Map;
 	public static fun getContexts (Lcx/m42/superizer/Superizer;)Lcx/m42/superizer/ContextPort;
 	public static fun getPush (Lcx/m42/superizer/Superizer;)Lcx/m42/superizer/push/PushPort;
 	public static fun getRecent (Lcx/m42/superizer/Superizer;)Lkotlinx/coroutines/flow/StateFlow;
+	public static fun getStartApp-oQ6rsvY (Lcx/m42/superizer/Superizer;)Ljava/lang/String;
+	public static fun openerOf-nB8M14o (Lcx/m42/superizer/Superizer;Ljava/lang/String;)Ljava/lang/String;
+	public static fun returnFrom-fAbtyNg (Lcx/m42/superizer/Superizer;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class cx/m42/superizer/SuperizerContract {
@@ -2174,6 +2182,8 @@ public final class cx/m42/superizer/registry/AppHandler {
 	public final fun appRuntime-GGaiHfc (Ljava/lang/String;)Lcx/m42/superizer/runtime/AppRuntime;
 	public final fun close (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun close$default (Lcx/m42/superizer/registry/AppHandler;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun closeForReturn (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun closeForReturn$default (Lcx/m42/superizer/registry/AppHandler;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun deepLinkHandler-HNJm7k8 (Ljava/lang/String;Ljava/lang/String;)Lkotlin/jvm/functions/Function1;
 	public final fun disable-HNJm7k8 (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun enable-HNJm7k8 (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -2253,6 +2263,18 @@ public final class cx/m42/superizer/registry/RegistrationOutcome$Rejected : cx/m
 	public static synthetic fun copy$default (Lcx/m42/superizer/registry/RegistrationOutcome$Rejected;Ljava/lang/String;ILjava/lang/Object;)Lcx/m42/superizer/registry/RegistrationOutcome$Rejected;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class cx/m42/superizer/registry/ReturnClose {
+	public static final field $stable I
+	public fun <init> (Lcx/m42/superizer/registry/SessionSnapshot;)V
+	public final fun component1 ()Lcx/m42/superizer/registry/SessionSnapshot;
+	public final fun copy (Lcx/m42/superizer/registry/SessionSnapshot;)Lcx/m42/superizer/registry/ReturnClose;
+	public static synthetic fun copy$default (Lcx/m42/superizer/registry/ReturnClose;Lcx/m42/superizer/registry/SessionSnapshot;ILjava/lang/Object;)Lcx/m42/superizer/registry/ReturnClose;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSnapshot ()Lcx/m42/superizer/registry/SessionSnapshot;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

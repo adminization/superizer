@@ -3,6 +3,22 @@
 Versions are the library's; `contractVersion` is separate and moves only when the app contract
 changes incompatibly. A release that bumps one does not automatically bump the other.
 
+## 0.14.0
+
+- A start app: `startApp(id)` in the builder. A start with no link and no session to restore opens it
+  instead of Home; closing an app nothing opened leads to it; back on its first screen leaves the host.
+  For a host that is one app and its helpers (OpenPost and its editors).
+- Back to the opener as it was. `navigation.openApp` keeps the opener's config and `saveState()`;
+  `navigation.close()` and back on the opened app's first screen reopen it there, not from scratch —
+  what `NavigationService` always promised. The way back survives a restart (kept under
+  `host.openers`); going Home, a tile or a link forgets it. New on `Superizer`: `startApp`,
+  `openerOf`, `returnFrom`, `forgetOpeners` (defaults for other implementations).
+- wasm: browser back. While anything on the page claims back, the shell keeps one history entry and
+  answers `popstate`, so the browser's back button does what the app's arrow does.
+- `updates`: the Settings section has its own inset — Settings draws a host section's group bare, and
+  the 0.13.0 section touched the card's edges.
+- The contract is unchanged: apps see only the promised behaviour of `close()`.
+
 ## 0.13.0
 
 - A new artifact, `cx.m42.superizer:updates`: self-update from GitHub Releases for a host's Android

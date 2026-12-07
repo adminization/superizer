@@ -464,6 +464,12 @@ public sealed class NavigationError(message: String) : Exception(message) {
 }
 ```
 
+`close()` — and back on the opened app's first screen — returns to the app that called `openApp`,
+**as it was**: its config and `saveState()` are kept when it is closed for the open (0.14), so it is
+not restarted from scratch. The way back survives a restart of the process; going Home, a Home tile
+or an incoming link forgets it. Opening the host's start app (`startApp`) records no way back: it is
+the root.
+
 Deliberately not "navigate to this screen": an app may open another app, go to Settings, or close
 itself, and nothing else. Only on `InstanceRuntime` — navigating from a background listener is not
 a thing an app gets to do.
